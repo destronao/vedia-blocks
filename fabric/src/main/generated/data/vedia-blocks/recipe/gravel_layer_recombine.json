@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vedia-blocks:gravel_layer",
+    "vedia-blocks:gravel_layer",
+    "vedia-blocks:gravel_layer",
+    "vedia-blocks:gravel_layer",
+    "vedia-blocks:gravel_layer",
+    "vedia-blocks:gravel_layer",
+    "vedia-blocks:gravel_layer",
+    "vedia-blocks:gravel_layer"
+  ],
+  "result": {
+    "id": "minecraft:gravel"
+  }
+}

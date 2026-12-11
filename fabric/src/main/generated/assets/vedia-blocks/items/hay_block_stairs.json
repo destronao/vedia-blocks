@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "vedia-blocks:block/hay_block_stairs"
+  }
+}

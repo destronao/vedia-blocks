@@ -1,0 +1,15 @@
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "vedia_blocks"
+version = "1.0.0"
+displayName = "Vedia Blocks"
+description = "Variantes de bloques de construcción."
+
+[[mixins]]
+config = "vedia-blocks.terrain.mixins.json"
+
+[[dependencies.vedia_blocks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3]"

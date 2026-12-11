@@ -1,0 +1,10 @@
+{
+  "values": [
+    "vedia-blocks:dirt_stairs",
+    "vedia-blocks:dirt_slab",
+    "vedia-blocks:coarse_dirt_stairs",
+    "vedia-blocks:coarse_dirt_slab",
+    "vedia-blocks:rooted_dirt_stairs",
+    "vedia-blocks:rooted_dirt_slab"
+  ]
+}

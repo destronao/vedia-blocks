@@ -1,0 +1,10 @@
+{
+  "parent": "vedia-blocks:block/cut_stairs",
+  "textures": {
+    "bottom": "minecraft:block/poplar_log_top",
+    "end": "minecraft:block/poplar_log_top",
+    "front": "vedia-blocks:block/poplar_log_cut",
+    "side": "minecraft:block/poplar_log",
+    "top": "minecraft:block/poplar_log_top"
+  }
+}

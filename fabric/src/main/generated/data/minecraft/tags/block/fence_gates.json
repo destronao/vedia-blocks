@@ -1,0 +1,30 @@
+{
+  "values": [
+    "vedia-blocks:spruce_wood_fence_gate",
+    "vedia-blocks:stripped_spruce_wood_fence_gate",
+    "vedia-blocks:oak_wood_fence_gate",
+    "vedia-blocks:stripped_oak_wood_fence_gate",
+    "vedia-blocks:birch_wood_fence_gate",
+    "vedia-blocks:stripped_birch_wood_fence_gate",
+    "vedia-blocks:jungle_wood_fence_gate",
+    "vedia-blocks:stripped_jungle_wood_fence_gate",
+    "vedia-blocks:acacia_wood_fence_gate",
+    "vedia-blocks:stripped_acacia_wood_fence_gate",
+    "vedia-blocks:dark_oak_wood_fence_gate",
+    "vedia-blocks:stripped_dark_oak_wood_fence_gate",
+    "vedia-blocks:mangrove_wood_fence_gate",
+    "vedia-blocks:stripped_mangrove_wood_fence_gate",
+    "vedia-blocks:cherry_wood_fence_gate",
+    "vedia-blocks:stripped_cherry_wood_fence_gate",
+    "vedia-blocks:pale_oak_wood_fence_gate",
+    "vedia-blocks:stripped_pale_oak_wood_fence_gate",
+    "vedia-blocks:poplar_wood_fence_gate",
+    "vedia-blocks:stripped_poplar_wood_fence_gate",
+    "vedia-blocks:crimson_hyphae_fence_gate",
+    "vedia-blocks:stripped_crimson_hyphae_fence_gate",
+    "vedia-blocks:warped_hyphae_fence_gate",
+    "vedia-blocks:stripped_warped_hyphae_fence_gate",
+    "vedia-blocks:bamboo_block_fence_gate",
+    "vedia-blocks:stripped_bamboo_block_fence_gate"
+  ]
+}

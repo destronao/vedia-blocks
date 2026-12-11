@@ -1,0 +1,10 @@
+{
+  "parent": "vedia-blocks:block/cut_outer_stairs",
+  "textures": {
+    "bottom": "minecraft:block/mangrove_log",
+    "end": "minecraft:block/mangrove_log",
+    "front": "minecraft:block/mangrove_log",
+    "side": "minecraft:block/mangrove_log",
+    "top": "minecraft:block/mangrove_log"
+  }
+}

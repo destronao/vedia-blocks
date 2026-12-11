@@ -1,0 +1,48 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = providers.gradleProperty('version').get()
+group = providers.gradleProperty('group').get()
+
+base {
+    archivesName = 'vedia-blocks-neoforge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+def syncSharedJava = tasks.register('syncSharedJava', Sync) {
+    from(rootProject.file('common/src/main/java'))
+    from(rootProject.file('common/src/client/java'))
+    into(layout.buildDirectory.dir('generated/sources/sharedJava/main'))
+}
+
+sourceSets.main.java.srcDir(syncSharedJava)
+tasks.named('processResources') {
+    // Fabric owns the shared resource roots in the IDE. Copy them into NeoForge's output.
+    from(rootProject.file('common/src/main/resources'))
+    from(rootProject.file('fabric/src/main/generated'))
+    exclude('.cache/**')
+}
+
+neoForge {
+    ideSyncTask syncSharedJava
+    version = '26.3.0.119'
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        vedia_blocks {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.named('jar') {
+    from(rootProject.file('LICENSE'))
+}

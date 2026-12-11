@@ -1,0 +1,10 @@
+{
+  "parent": "vedia-blocks:block/cut_inner_stairs",
+  "textures": {
+    "bottom": "minecraft:block/cherry_log_top",
+    "end": "minecraft:block/cherry_log_top",
+    "front": "vedia-blocks:block/cherry_log_cut",
+    "side": "minecraft:block/cherry_log",
+    "top": "minecraft:block/cherry_log_top"
+  }
+}

@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "vedia-blocks",
+	"version": "${version}",
+	"name": "Vedia Blocks",
+	"description": "Añade escaleras, losas, vallas, puertas de valla y capas de arena y grava con estética vanilla.",
+	"authors": [
+		"Destronao"
+	],
+	"license": "GPL-3.0-only",
+	"icon": "assets/vedia-blocks/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.ruizbuscato.VediaBlocks"
+		],
+		"client": [
+			"dev.ruizbuscato.client.VediaBlocksClient"
+		],
+		"fabric-datagen": [
+			"dev.ruizbuscato.client.VediaBlocksDataGenerator"
+		]
+	},
+	"mixins": [
+		"vedia-blocks.mixins.json",
+		"vedia-blocks.terrain.mixins.json",
+		{
+			"config": "vedia-blocks.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

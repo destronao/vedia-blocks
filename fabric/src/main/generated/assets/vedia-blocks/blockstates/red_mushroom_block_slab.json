@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vedia-blocks:block/red_mushroom_block_slab"
+    },
+    "type=double": {
+      "model": "vedia-blocks:block/red_mushroom_block_slab_double"
+    },
+    "type=top": {
+      "model": "vedia-blocks:block/red_mushroom_block_slab_top"
+    }
+  }
+}

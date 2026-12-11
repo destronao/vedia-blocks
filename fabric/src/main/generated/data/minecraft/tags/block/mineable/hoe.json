@@ -1,0 +1,14 @@
+{
+  "values": [
+    "vedia-blocks:nether_wart_block_stairs",
+    "vedia-blocks:nether_wart_block_slab",
+    "vedia-blocks:pale_moss_block_stairs",
+    "vedia-blocks:pale_moss_block_slab",
+    "vedia-blocks:moss_block_stairs",
+    "vedia-blocks:moss_block_slab",
+    "vedia-blocks:warped_wart_block_stairs",
+    "vedia-blocks:warped_wart_block_slab",
+    "vedia-blocks:hay_block_stairs",
+    "vedia-blocks:hay_block_slab"
+  ]
+}

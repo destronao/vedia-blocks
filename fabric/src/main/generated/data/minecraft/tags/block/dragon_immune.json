@@ -1,0 +1,10 @@
+{
+  "values": [
+    "vedia-blocks:obsidian_stairs",
+    "vedia-blocks:obsidian_slab",
+    "vedia-blocks:crying_obsidian_stairs",
+    "vedia-blocks:crying_obsidian_slab",
+    "vedia-blocks:end_stone_stairs",
+    "vedia-blocks:end_stone_slab"
+  ]
+}

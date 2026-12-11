@@ -1,0 +1,10 @@
+{
+  "parent": "vedia-blocks:block/cut_outer_stairs",
+  "textures": {
+    "bottom": "minecraft:block/bamboo_block_top",
+    "end": "minecraft:block/bamboo_block_top",
+    "front": "minecraft:block/bamboo_block",
+    "side": "minecraft:block/bamboo_block",
+    "top": "minecraft:block/bamboo_block_top"
+  }
+}

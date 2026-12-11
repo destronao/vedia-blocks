@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vedia-blocks:moss_block_stairs"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

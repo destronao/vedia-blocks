@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:gravel"
+  ],
+  "result": {
+    "count": 8,
+    "id": "vedia-blocks:gravel_layer"
+  }
+}

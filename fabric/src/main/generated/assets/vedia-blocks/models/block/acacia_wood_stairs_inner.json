@@ -1,0 +1,10 @@
+{
+  "parent": "vedia-blocks:block/cut_inner_stairs",
+  "textures": {
+    "bottom": "minecraft:block/acacia_log",
+    "end": "minecraft:block/acacia_log",
+    "front": "minecraft:block/acacia_log",
+    "side": "minecraft:block/acacia_log",
+    "top": "minecraft:block/acacia_log"
+  }
+}

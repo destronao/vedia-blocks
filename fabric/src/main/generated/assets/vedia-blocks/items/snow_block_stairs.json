@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "vedia-blocks:block/snow_block_stairs"
+  }
+}

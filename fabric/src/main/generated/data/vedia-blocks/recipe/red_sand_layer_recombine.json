@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vedia-blocks:red_sand_layer",
+    "vedia-blocks:red_sand_layer",
+    "vedia-blocks:red_sand_layer",
+    "vedia-blocks:red_sand_layer",
+    "vedia-blocks:red_sand_layer",
+    "vedia-blocks:red_sand_layer",
+    "vedia-blocks:red_sand_layer",
+    "vedia-blocks:red_sand_layer"
+  ],
+  "result": {
+    "id": "minecraft:red_sand"
+  }
+}

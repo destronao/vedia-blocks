@@ -1,0 +1,10 @@
+{
+  "parent": "vedia-blocks:block/cut_outer_stairs",
+  "textures": {
+    "bottom": "minecraft:block/stripped_jungle_log",
+    "end": "minecraft:block/stripped_jungle_log",
+    "front": "minecraft:block/stripped_jungle_log",
+    "side": "minecraft:block/stripped_jungle_log",
+    "top": "minecraft:block/stripped_jungle_log"
+  }
+}

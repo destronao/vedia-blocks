@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vedia-blocks:nether_wart_block_stairs"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

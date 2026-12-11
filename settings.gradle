@@ -1,0 +1,26 @@
+pluginManagement {
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == 'net.fabricmc.fabric-loom') {
+                useModule("net.fabricmc:fabric-loom:${requested.version}")
+            }
+        }
+    }
+
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+			content {
+				excludeGroupByRegex('net[.]neoforged([.].*)?')
+				excludeGroup('gradle.plugin.org.jetbrains.gradle.plugin.idea-ext')
+			}
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+// Should match your modid
+rootProject.name = 'vedia-blocks'
+include('fabric', 'common', 'neoforge')

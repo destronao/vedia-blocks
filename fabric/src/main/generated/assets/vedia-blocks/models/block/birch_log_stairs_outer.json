@@ -1,0 +1,10 @@
+{
+  "parent": "vedia-blocks:block/cut_outer_stairs",
+  "textures": {
+    "bottom": "minecraft:block/birch_log_top",
+    "end": "minecraft:block/birch_log_top",
+    "front": "vedia-blocks:block/birch_log_cut",
+    "side": "minecraft:block/birch_log",
+    "top": "minecraft:block/birch_log_top"
+  }
+}

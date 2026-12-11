@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vedia-blocks:block/soul_sand_slab"
+    },
+    "type=double": {
+      "model": "vedia-blocks:block/soul_sand_slab_double"
+    },
+    "type=top": {
+      "model": "vedia-blocks:block/soul_sand_slab_top"
+    }
+  }
+}

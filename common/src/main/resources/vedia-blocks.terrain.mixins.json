@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "package": "dev.ruizbuscato.terrain.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ClipContextAccessor",
+    "CropOutlineMixin",
+    "CropSelectionMixin",
+    "VegetationSlabMixin",
+    "MushroomSlabMixin",
+    "GrassBonemealMixin",
+    "NyliumBonemealMixin",
+    "NetherrackBonemealMixin",
+    "BubbleColumnBaseMixin",
+    "LiquidBubbleColumnMixin",
+    "GroundCoverPlacementMixin",
+    "GranularFallMixin",
+    "ShapedFireMixin",
+    "SoulFireBaseMixin",
+    "CampfireHayMixin",
+    "DripstoneMudMixin",
+    "SoulSpeedSurfaceMixin",
+    "PotionMudMixin",
+    "HangingRootsMixin",
+    "MossPatchMixin",
+    "DripstoneSupportMixin",
+    "DripstoneParticleMixin",
+    "SnowLayerMixin"
+  ],
+  "client": [
+    "CropRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

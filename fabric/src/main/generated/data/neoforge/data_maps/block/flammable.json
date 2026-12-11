@@ -1,0 +1,548 @@
+{
+  "values": {
+    "vedia-blocks:acacia_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:acacia_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:acacia_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:acacia_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:acacia_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:acacia_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:bamboo_block_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:bamboo_block_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:bamboo_block_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:bamboo_block_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:birch_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:birch_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:birch_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:birch_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:birch_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:birch_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:cherry_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:cherry_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:cherry_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:cherry_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:cherry_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:cherry_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:coal_block_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:coal_block_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:dark_oak_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:dark_oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:dark_oak_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:dark_oak_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:dark_oak_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:dark_oak_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:hay_block_slab": {
+      "burn_odds": 20,
+      "ignite_odds": 60
+    },
+    "vedia-blocks:hay_block_stairs": {
+      "burn_odds": 20,
+      "ignite_odds": 60
+    },
+    "vedia-blocks:jungle_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:jungle_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:jungle_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:jungle_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:jungle_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:jungle_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_roots_slab": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_roots_stairs": {
+      "burn_odds": 20,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:oak_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:oak_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:oak_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:oak_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:oak_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_moss_block_slab": {
+      "burn_odds": 100,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_moss_block_stairs": {
+      "burn_odds": 100,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_oak_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_oak_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_oak_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_oak_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_oak_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:poplar_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:poplar_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:poplar_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:poplar_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:poplar_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:poplar_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:spruce_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:spruce_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:spruce_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:spruce_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:spruce_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:spruce_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_acacia_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_acacia_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_acacia_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_acacia_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_acacia_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_acacia_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_bamboo_block_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_bamboo_block_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_bamboo_block_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_bamboo_block_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_birch_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_birch_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_birch_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_birch_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_birch_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_birch_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_cherry_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_cherry_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_cherry_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_cherry_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_cherry_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_cherry_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_dark_oak_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_dark_oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_dark_oak_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_dark_oak_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_dark_oak_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_dark_oak_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_jungle_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_jungle_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_jungle_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_jungle_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_jungle_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_jungle_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_mangrove_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_mangrove_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_mangrove_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_mangrove_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_mangrove_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_mangrove_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_oak_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_oak_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_oak_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_oak_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_oak_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_pale_oak_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_pale_oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_pale_oak_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_pale_oak_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_pale_oak_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_pale_oak_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_poplar_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_poplar_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_poplar_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_poplar_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_poplar_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_poplar_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_spruce_log_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_spruce_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_spruce_wood_fence": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_spruce_wood_fence_gate": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_spruce_wood_slab": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_spruce_wood_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    }
+  }
+}

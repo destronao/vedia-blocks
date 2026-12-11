@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "snowy=false,type=bottom": {
+      "model": "vedia-blocks:block/grass_block_slab"
+    },
+    "snowy=false,type=double": {
+      "model": "vedia-blocks:block/grass_block_slab_double"
+    },
+    "snowy=false,type=top": {
+      "model": "vedia-blocks:block/grass_block_slab_top"
+    },
+    "snowy=true,type=bottom": {
+      "model": "vedia-blocks:block/grass_block_slab_snowy"
+    },
+    "snowy=true,type=double": {
+      "model": "vedia-blocks:block/grass_block_slab_double_snowy"
+    },
+    "snowy=true,type=top": {
+      "model": "vedia-blocks:block/grass_block_slab_top_snowy"
+    }
+  }
+}
