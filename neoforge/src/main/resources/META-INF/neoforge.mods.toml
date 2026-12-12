@@ -2,8 +2,9 @@ license = "GPL-3.0-only"
 
 [[mods]]
 modId = "vedia_blocks"
-version = "1.0.0"
+version = "1.0.1"
 displayName = "Vedia Blocks"
+logoFile = "vedia-blocks-icon.png"
 description = "Variantes de bloques de construcción."
 
 [[mixins]]
