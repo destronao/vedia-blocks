@@ -50,7 +50,7 @@ final class SurfaceBlockModels {
         BlockModelDefinitionGenerator states = BlockModelGenerators.createStairs(stairs,
                 BlockModelGenerators.plainVariant(inner), BlockModelGenerators.plainVariant(straight),
                 BlockModelGenerators.plainVariant(outer));
-        if (variant.hasRecessedTop()) {
+        if (variant.surfaceLayer() || variant.hasRecessedTop()) {
             states = ((MultiVariantGenerator) states).with(model -> model.modelState().x() == Quadrant.R180
                     ? model.withModel(model.modelLocation().withSuffix("_inverted")) : model);
         }
@@ -84,7 +84,7 @@ final class SurfaceBlockModels {
         Identifier id = ModelLocationUtils.getModelLocation(block, suffix);
         int[] layers = { lower, upper };
         upload(models, id, variant, layers, parent, false);
-        if (block instanceof StairBlock && variant.hasRecessedTop()) {
+        if (block instanceof StairBlock && (variant.surfaceLayer() || variant.hasRecessedTop())) {
             upload(models, id.withSuffix("_inverted"), variant, layers, parent, true);
         }
         return id;
@@ -156,7 +156,7 @@ final class SurfaceBlockModels {
                                    BlockVariant variant, boolean inverted, boolean tintedGrass) {
         boolean exposedTop = !occupied(layers, x, layer + 1, z);
         boolean recessed = variant.hasRecessedTop();
-        int bottom = layer * 8 + (inverted && layer == 0 ? 1 : 0);
+        int bottom = layer * 8 + (recessed && inverted && layer == 0 ? 1 : 0);
         int top = (layer + 1) * 8 - (recessed && !inverted && exposedTop ? 1 : 0);
         JsonObject faces = new JsonObject();
         JsonObject overlay = new JsonObject();
@@ -194,7 +194,7 @@ final class SurfaceBlockModels {
                 }
                 JsonArray uv = values(u, v, u + 8, vEnd);
                 faces.add(name, face(direction, boundary, "#side", uv, false));
-                if (tintedGrass && exposedTop) {
+                if (tintedGrass && (inverted ? layer == 0 : exposedTop)) {
                     overlay.add(name, face(direction, boundary, "#overlay", uv, true));
                 }
             }

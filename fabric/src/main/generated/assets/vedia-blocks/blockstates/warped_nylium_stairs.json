@@ -20,29 +20,29 @@
       "model": "vedia-blocks:block/warped_nylium_stairs"
     },
     "facing=east,half=top,shape=inner_left": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_inner",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inner_inverted",
       "uvlock": true,
       "x": 180
     },
     "facing=east,half=top,shape=inner_right": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_inner",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inner_inverted",
       "uvlock": true,
       "x": 180,
       "y": 90
     },
     "facing=east,half=top,shape=outer_left": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_outer",
+      "model": "vedia-blocks:block/warped_nylium_stairs_outer_inverted",
       "uvlock": true,
       "x": 180
     },
     "facing=east,half=top,shape=outer_right": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_outer",
+      "model": "vedia-blocks:block/warped_nylium_stairs_outer_inverted",
       "uvlock": true,
       "x": 180,
       "y": 90
     },
     "facing=east,half=top,shape=straight": {
-      "model": "vedia-blocks:block/warped_nylium_stairs",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inverted",
       "uvlock": true,
       "x": 180
     },
@@ -72,29 +72,29 @@
       "y": 270
     },
     "facing=north,half=top,shape=inner_left": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_inner",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inner_inverted",
       "uvlock": true,
       "x": 180,
       "y": 270
     },
     "facing=north,half=top,shape=inner_right": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_inner",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inner_inverted",
       "uvlock": true,
       "x": 180
     },
     "facing=north,half=top,shape=outer_left": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_outer",
+      "model": "vedia-blocks:block/warped_nylium_stairs_outer_inverted",
       "uvlock": true,
       "x": 180,
       "y": 270
     },
     "facing=north,half=top,shape=outer_right": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_outer",
+      "model": "vedia-blocks:block/warped_nylium_stairs_outer_inverted",
       "uvlock": true,
       "x": 180
     },
     "facing=north,half=top,shape=straight": {
-      "model": "vedia-blocks:block/warped_nylium_stairs",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inverted",
       "uvlock": true,
       "x": 180,
       "y": 270
@@ -121,31 +121,31 @@
       "y": 90
     },
     "facing=south,half=top,shape=inner_left": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_inner",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inner_inverted",
       "uvlock": true,
       "x": 180,
       "y": 90
     },
     "facing=south,half=top,shape=inner_right": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_inner",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inner_inverted",
       "uvlock": true,
       "x": 180,
       "y": 180
     },
     "facing=south,half=top,shape=outer_left": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_outer",
+      "model": "vedia-blocks:block/warped_nylium_stairs_outer_inverted",
       "uvlock": true,
       "x": 180,
       "y": 90
     },
     "facing=south,half=top,shape=outer_right": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_outer",
+      "model": "vedia-blocks:block/warped_nylium_stairs_outer_inverted",
       "uvlock": true,
       "x": 180,
       "y": 180
     },
     "facing=south,half=top,shape=straight": {
-      "model": "vedia-blocks:block/warped_nylium_stairs",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inverted",
       "uvlock": true,
       "x": 180,
       "y": 90
@@ -176,31 +176,31 @@
       "y": 180
     },
     "facing=west,half=top,shape=inner_left": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_inner",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inner_inverted",
       "uvlock": true,
       "x": 180,
       "y": 180
     },
     "facing=west,half=top,shape=inner_right": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_inner",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inner_inverted",
       "uvlock": true,
       "x": 180,
       "y": 270
     },
     "facing=west,half=top,shape=outer_left": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_outer",
+      "model": "vedia-blocks:block/warped_nylium_stairs_outer_inverted",
       "uvlock": true,
       "x": 180,
       "y": 180
     },
     "facing=west,half=top,shape=outer_right": {
-      "model": "vedia-blocks:block/warped_nylium_stairs_outer",
+      "model": "vedia-blocks:block/warped_nylium_stairs_outer_inverted",
       "uvlock": true,
       "x": 180,
       "y": 270
     },
     "facing=west,half=top,shape=straight": {
-      "model": "vedia-blocks:block/warped_nylium_stairs",
+      "model": "vedia-blocks:block/warped_nylium_stairs_inverted",
       "uvlock": true,
       "x": 180,
       "y": 180
