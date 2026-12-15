@@ -154,219 +154,179 @@
     },
     "facing=east,half=top,moisture=0,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=0,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=0,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=0,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=0,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=1,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=1,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=1,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=1,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=1,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=2,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=2,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=2,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=2,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=2,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=3,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=3,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=3,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=3,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=3,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=4,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=4,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=4,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=4,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=4,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=5,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=5,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=5,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=5,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=5,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=6,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=6,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=6,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=6,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=6,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=7,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted_moist",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=7,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=7,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted_moist",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=east,half=top,moisture=7,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,moisture=7,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted_moist",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=bottom,moisture=0,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner",
@@ -571,225 +531,185 @@
     "facing=north,half=top,moisture=0,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=0,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=0,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=0,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=0,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=1,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=1,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=1,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=1,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=1,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=2,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=2,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=2,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=2,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=2,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=3,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=3,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=3,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=3,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=3,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=4,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=4,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=4,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=4,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=4,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=5,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=5,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=5,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=5,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=5,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=6,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=6,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=6,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=6,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=6,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=7,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=7,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted_moist",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=7,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,moisture=7,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted_moist",
-      "uvlock": true,
-      "x": 180
+      "uvlock": true
     },
     "facing=north,half=top,moisture=7,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=south,half=bottom,moisture=0,shape=inner_left": {
@@ -963,241 +883,201 @@
     "facing=south,half=top,moisture=0,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=0,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=0,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=0,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=0,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=1,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=1,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=1,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=1,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=1,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=2,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=2,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=2,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=2,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=2,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=3,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=3,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=3,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=3,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=3,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=4,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=4,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=4,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=4,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=4,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=5,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=5,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=5,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=5,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=5,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=6,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=6,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=6,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=6,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=6,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=7,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=7,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=7,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,moisture=7,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,moisture=7,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=west,half=bottom,moisture=0,shape=inner_left": {
@@ -1403,241 +1283,201 @@
     "facing=west,half=top,moisture=0,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=0,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=0,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=0,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=0,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=1,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=1,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=1,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=1,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=1,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=2,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=2,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=2,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=2,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=2,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=3,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=3,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=3,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=3,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=3,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=4,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=4,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=4,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=4,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=4,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=5,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=5,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=5,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=5,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=5,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=6,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=6,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=6,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=6,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=6,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=7,shape=inner_left": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=7,shape=inner_right": {
       "model": "vedia-blocks:block/farmland_stairs_inner_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=7,shape=outer_left": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,moisture=7,shape=outer_right": {
       "model": "vedia-blocks:block/farmland_stairs_outer_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,moisture=7,shape=straight": {
       "model": "vedia-blocks:block/farmland_stairs_inverted_moist",
       "uvlock": true,
-      "x": 180,
       "y": 180
     }
   }

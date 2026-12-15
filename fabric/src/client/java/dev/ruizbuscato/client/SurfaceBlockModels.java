@@ -52,7 +52,7 @@ final class SurfaceBlockModels {
                 BlockModelGenerators.plainVariant(outer));
         if (variant.surfaceLayer() || variant.hasRecessedTop()) {
             states = ((MultiVariantGenerator) states).with(model -> model.modelState().x() == Quadrant.R180
-                    ? model.withModel(model.modelLocation().withSuffix("_inverted")) : model);
+                    ? model.withModel(model.modelLocation().withSuffix("_inverted")).withXRot(Quadrant.R0) : model);
         }
         models.blockStateOutput.accept(withSurfaceState(states, variant));
         registerItem(models, stairs, straight, variant);
@@ -174,37 +174,38 @@ final class SurfaceBlockModels {
                 continue;
             }
 
-            String name = direction.getName();
+            Direction modelFace = inverted && direction.getAxis() != Direction.Axis.X ? direction.getOpposite() : direction;
+            String name = modelFace.getName();
             boolean boundary = outside(nx) || outside(ny) || outside(nz);
             if (!direction.getAxis().isHorizontal()) {
                 boolean upperFace = direction == Direction.UP;
                 boolean surface = upperFace != inverted;
                 boolean cull = boundary && (upperFace ? top == 16 : bottom == 0);
-                faces.add(name, face(direction, cull, surface ? "#top" : "#bottom", null, surface && tintedGrass));
+                faces.add(name, face(modelFace, cull, surface ? "#top" : "#bottom", null, surface && tintedGrass));
             } else {
-                int u = sideU(direction, x, z);
+                int u = sideU(modelFace, x, inverted ? 1 - z : z);
                 int v = variant.isGlass() ? 16 - top : exposedTop ? 0 : 8;
                 int vEnd = v + 8;
                 if (inverted) {
-                    v = top;
-                    vEnd = bottom;
+                    v = bottom;
+                    vEnd = top;
                 } else if (recessed && exposedTop) {
                     v = 1;
 
                 }
                 JsonArray uv = values(u, v, u + 8, vEnd);
-                faces.add(name, face(direction, boundary, "#side", uv, false));
+                faces.add(name, face(modelFace, boundary, "#side", uv, false));
                 if (tintedGrass && (inverted ? layer == 0 : exposedTop)) {
-                    overlay.add(name, face(direction, boundary, "#overlay", uv, true));
+                    overlay.add(name, face(modelFace, boundary, "#overlay", uv, true));
                 }
             }
         }
-        elements.add(element(x, bottom, top, z, faces));
+        elements.add(element(x, bottom, top, z, faces, inverted));
         if (!overlay.isEmpty()) {
-            elements.add(element(x, bottom, top, z, overlay));
+            elements.add(element(x, bottom, top, z, overlay, inverted));
         }
         if (!riserBase.isEmpty()) {
-            elements.add(element(x, 7, 8, z, riserBase));
+            elements.add(element(x, 7, 8, z, riserBase, false));
         }
     }
 
@@ -241,7 +242,13 @@ final class SurfaceBlockModels {
         return face;
     }
 
-    private static JsonObject element(int x, int bottom, int top, int z, JsonObject faces) {
+    private static JsonObject element(int x, int bottom, int top, int z, JsonObject faces, boolean inverted) {
+        if (inverted) {
+            int oldBottom = bottom;
+            bottom = 16 - top;
+            top = 16 - oldBottom;
+            z = 1 - z;
+        }
         JsonObject element = new JsonObject();
         element.add("from", values(x * 8, bottom, z * 8));
         element.add("to", values(x * 8 + 8, top, z * 8 + 8));
