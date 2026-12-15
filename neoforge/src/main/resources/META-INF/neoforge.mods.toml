@@ -10,6 +10,9 @@ description = "Variantes de bloques de construcción."
 [[mixins]]
 config = "vedia-blocks.terrain.mixins.json"
 
+[[mixins]]
+config = "vedia-blocks.terrain.client.mixins.json"
+
 [[dependencies.vedia_blocks]]
 modId = "minecraft"
 type = "required"

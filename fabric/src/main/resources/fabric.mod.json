@@ -25,6 +25,10 @@
 		"vedia-blocks.mixins.json",
 		"vedia-blocks.terrain.mixins.json",
 		{
+			"config": "vedia-blocks.terrain.client.mixins.json",
+			"environment": "client"
+		},
+		{
 			"config": "vedia-blocks.client.mixins.json",
 			"environment": "client"
 		}

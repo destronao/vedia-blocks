@@ -12,10 +12,9 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(targets = "net.fabricmc.fabric.impl.client.indigo.renderer.render.AltModelBlockRendererImpl", remap = false)
 abstract class IndigoCropRenderMixin {
-    @ModifyVariable(method = "tesselateBlock", at = @At("HEAD"), argsOnly = true)
-    private BlockStateModel vediaBlocks$alignCropWithFarmland(BlockStateModel original, QuadEmitter output, float x, float y, float z,
-                                                    BlockAndTintGetter level, BlockPos pos, BlockState state,
-                                                    BlockStateModel model, long seed) {
-        return SteppedCropModel.wrap(original, level, pos, state);
+    @ModifyVariable(method = "tesselateBlock", at = @At("HEAD"), argsOnly = true, name = {"model", "arg7", "arg8"})
+    private BlockStateModel vediaBlocks$alignCropWithFarmland(BlockStateModel model, QuadEmitter output, float x, float y, float z,
+                                                    BlockAndTintGetter level, BlockPos pos, BlockState blockState) {
+        return SteppedCropModel.wrap(model, level, pos, blockState);
     }
 }

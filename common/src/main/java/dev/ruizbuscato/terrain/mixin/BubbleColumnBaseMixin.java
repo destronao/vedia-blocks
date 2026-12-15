@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BubbleColumnBlock.class)
 abstract class BubbleColumnBaseMixin {
-    @ModifyVariable(method = "getColumnState", at = @At("HEAD"), argsOnly = true, ordinal = 0)
-    private static BlockState vediaBlocks$resolveColumnDirection(BlockState below) {
-        return TerrainVegetation.bubbleColumnBase(below);
+    @ModifyVariable(method = "getColumnState", at = @At("HEAD"), argsOnly = true, name = {"belowState", "arg1"})
+    private static BlockState vediaBlocks$resolveColumnDirection(BlockState belowState) {
+        return TerrainVegetation.bubbleColumnBase(belowState);
     }
 
     @Redirect(method = "canSurvive", at = @At(value = "INVOKE", target =

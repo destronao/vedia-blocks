@@ -38,6 +38,8 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -438,8 +440,10 @@ public final class TerrainShapes {
         }
 
         @Override
+        @NullMarked
         public BlockState getStateForPlacement(BlockPlaceContext context) {
-            return withSnowAbove(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos());
+            BlockState state = super.getStateForPlacement(context);
+            return withSnowAbove(state, context.getLevel(), context.getClickedPos());
         }
 
         public Behavior behavior() {
@@ -516,8 +520,9 @@ public final class TerrainShapes {
         }
 
         @Override
-        public BlockState getStateForPlacement(BlockPlaceContext context) {
-            return withSnowAbove(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos());
+        public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+            BlockState state = super.getStateForPlacement(context);
+            return state == null ? null : withSnowAbove(state, context.getLevel(), context.getClickedPos());
         }
 
         public Behavior behavior() {

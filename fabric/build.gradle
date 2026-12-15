@@ -33,6 +33,7 @@ loom {
 }
 
 sourceSets.client.java.srcDir(rootProject.file('common/src/client/java'))
+sourceSets.client.resources.srcDir(rootProject.file('common/src/client/resources'))
 
 fabricApi {
 	configureDataGeneration {

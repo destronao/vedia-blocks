@@ -22,9 +22,9 @@ abstract class DripstoneMudMixin {
 
     @Redirect(method = "maybeTransferFluid", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/block/Block;defaultBlockState()Lnet/minecraft/world/level/block/state/BlockState;"))
-    private static BlockState vediaBlocks$driedClay(Block clay, BlockState stalactite, ServerLevel level,
-                                                    BlockPos stalactiteStart, float roll) {
+    private static BlockState vediaBlocks$driedClay(Block clay, BlockState state, ServerLevel level,
+                                                    BlockPos pos, float randomValue) {
         // The transfer starts at the topmost dripstone. The mud is above its support.
-        return TerrainShapes.replaceMaterial(level.getBlockState(stalactiteStart.above(2)), BlockVariant.CLAY);
+        return TerrainShapes.replaceMaterial(level.getBlockState(pos.above(2)), BlockVariant.CLAY);
     }
 }

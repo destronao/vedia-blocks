@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(SoulFireBlock.class)
 abstract class SoulFireBaseMixin {
-    @ModifyVariable(method = "canSurviveOnBlock", at = @At("HEAD"), argsOnly = true)
-    private static BlockState vediaBlocks$recognizeSoulSandAndSoilShapes(BlockState below) {
-        return TerrainVegetation.baseSoil(below);
+    @ModifyVariable(method = "canSurviveOnBlock", at = @At("HEAD"), argsOnly = true, name = {"state", "arg0"})
+    private static BlockState vediaBlocks$recognizeSoulSandAndSoilShapes(BlockState state) {
+        return TerrainVegetation.baseSoil(state);
     }
 }

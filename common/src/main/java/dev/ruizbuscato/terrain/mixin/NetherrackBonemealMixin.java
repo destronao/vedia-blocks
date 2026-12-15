@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(NetherrackBlock.class)
 abstract class NetherrackBonemealMixin {
     @ModifyVariable(method = {"lambda$isValidBonemealTarget$0", "lambda$performBonemeal$0", "lambda$performBonemeal$1"},
-            at = @At("HEAD"), argsOnly = true, require = 3)
-    private static BlockState vediaBlocks$recognizeShapedNylium(BlockState neighbor) {
-        return TerrainVegetation.baseSoil(neighbor);
+            at = @At("HEAD"), argsOnly = true, name = {"blockState", "arg0", "arg3"}, require = 3)
+    private static BlockState vediaBlocks$recognizeShapedNylium(BlockState blockState) {
+        return TerrainVegetation.baseSoil(blockState);
     }
 }

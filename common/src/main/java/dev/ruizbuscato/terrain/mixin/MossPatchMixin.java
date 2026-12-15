@@ -36,10 +36,10 @@ abstract class MossPatchMixin {
     }
 
     @Redirect(method = "placeGround", at = @At(value = "INVOKE", target = "Ljava/util/function/Predicate;test(Ljava/lang/Object;)Z"))
-    private boolean vediaBlocks$testOriginalGround(Predicate<BlockState> replaceable, Object ground, WorldGenLevel level,
-                                                  Predicate<BlockState> filter, RandomSource random, BlockPos.MutableBlockPos pos, int depth) {
+    private boolean vediaBlocks$testOriginalGround(Predicate<BlockState> predicate, Object ground, WorldGenLevel level,
+                                                  Predicate<BlockState> replaceable, RandomSource random, BlockPos.MutableBlockPos belowPos, int depth) {
         BlockState state = (BlockState) ground;
-        return replaceable.test(vediaBlocks$isMossPatch(level) ? TerrainVegetation.baseSoil(state) : state);
+        return predicate.test(vediaBlocks$isMossPatch(level) ? TerrainVegetation.baseSoil(state) : state);
     }
 
     @Redirect(method = "placeGround", at = @At(value = "INVOKE",
