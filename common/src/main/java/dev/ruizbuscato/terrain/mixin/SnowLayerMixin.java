@@ -15,6 +15,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * Lets snow survive on compatible shapes and aligns its collision with the supporting surface.
+ */
 @Mixin(SnowLayerBlock.class)
 abstract class SnowLayerMixin {
     @Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)

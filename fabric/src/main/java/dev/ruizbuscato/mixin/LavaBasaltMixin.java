@@ -8,6 +8,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Lets Fabric's basalt formation check recognize shaped soul soil beneath lava.
+ */
 @Mixin(LiquidBlock.class)
 abstract class LavaBasaltMixin {
     @Redirect(method = "shouldSpreadLiquid", at = @At(value = "INVOKE", ordinal = 0,

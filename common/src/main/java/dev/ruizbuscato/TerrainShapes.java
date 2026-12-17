@@ -46,6 +46,10 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 
+/**
+ * Creates terrain stairs and slabs and applies the rules specific to their materials.
+ * <p>Both loaders share the collision shapes, spreading behavior, and farmland moisture rules defined here.
+ */
 public final class TerrainShapes {
     private static final Map<VoxelShape, VoxelShape> RECESSED_SHAPES = new ConcurrentHashMap<>();
     private static final Map<VoxelShape, VoxelShape> MUD_COLLISION_SHAPES = new ConcurrentHashMap<>();
@@ -55,6 +59,9 @@ public final class TerrainShapes {
 
     public static final int ALL_CROP_QUARTERS = 0b1111;
 
+    /**
+     * Returns the bit mask of low quadrants on a crop support.
+     */
     public static int lowCropQuarters(BlockGetter level, BlockPos soilPos) {
         BlockState soil = level.getBlockState(soilPos);
         if (soil.getBlock() instanceof FarmlandSlab && soil.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
@@ -67,6 +74,9 @@ public final class TerrainShapes {
         return lowerStairQuarters(soil, level, soilPos);
     }
 
+    /**
+     * Samples each stair quadrant to identify the lower tread.
+     */
     static int lowerStairQuarters(BlockState soil, BlockGetter level, BlockPos soilPos) {
         VoxelShape soilShape = soil.getShape(level, soilPos);
         int lowQuarters = 0;
@@ -80,6 +90,9 @@ public final class TerrainShapes {
         return lowQuarters;
     }
 
+    /**
+     * Clips the outline by quadrant and moves the selected pieces vertically.
+     */
     public static VoxelShape shiftPlantOutline(VoxelShape outline, int quarters, double offset) {
         if (quarters == 0 || outline.isEmpty()) {
             return outline;
@@ -107,10 +120,12 @@ public final class TerrainShapes {
         return result;
     }
 
+    /**
+     * Lowers the top of each continuous eight-by-eight-pixel column.
+     */
     private static VoxelShape recessTops(VoxelShape shape, double recess) {
         List<AABB> boxes = shape.toAabbs();
         VoxelShape result = Shapes.empty();
-        // Vanilla slabs and stairs have a continuous column within each 8-by-8 quarter.
         for (int x = 0; x < 2; x++) {
             for (int z = 0; z < 2; z++) {
                 double centerX = x * 0.5 + 0.25;
@@ -132,6 +147,9 @@ public final class TerrainShapes {
         return result;
     }
 
+    /**
+     * Creates a stair with the falling, glass, or terrain behavior required by its material.
+     */
     public static StairBlock stairs(BlockVariant variant, BlockBehaviour.Properties properties) {
         BlockState source = variant.source().defaultBlockState();
         StairBlock stairs;
@@ -156,6 +174,9 @@ public final class TerrainShapes {
         return TerrainVegetation.register(stairs, variant);
     }
 
+    /**
+     * Creates a slab with the falling, glass, or terrain behavior required by its material.
+     */
     public static SlabBlock slab(BlockVariant variant, BlockBehaviour.Properties properties) {
         SlabBlock slab;
         if (variant.isGlass()) {
@@ -179,6 +200,9 @@ public final class TerrainShapes {
         return TerrainVegetation.register(slab, variant);
     }
 
+    /**
+     * Replaces the material while preserving the shape and compatible state properties.
+     */
     public static BlockState replaceMaterial(BlockState state, BlockVariant material) {
         Block block = state.getBlock();
         if (block instanceof SlabBlock || block instanceof StairBlock) {
@@ -214,6 +238,9 @@ public final class TerrainShapes {
                 || variant == BlockVariant.FARMLAND || isNylium(variant) ? properties.randomTicks() : properties;
     }
 
+    /**
+     * Groups the material rules shared by a stair and its matching slab.
+     */
     private record Behavior(BlockVariant variant, boolean slab) {
         private VoxelShape surfaceShape(VoxelShape shape) {
             return variant.hasRecessedTop() ? RECESSED_SHAPES.computeIfAbsent(shape, s -> recessTops(s, PIXEL)) : shape;
@@ -255,6 +282,9 @@ public final class TerrainShapes {
             }
         }
 
+        /**
+         * Checks the block above for solidity when deciding whether a path or farmland reverts to dirt.
+         */
         private boolean losesSurface(LevelReader level, BlockPos pos) {
             BlockState above = level.getBlockState(pos.above());
             if (variant == BlockVariant.DIRT_PATH) {
@@ -276,6 +306,9 @@ public final class TerrainShapes {
             }
         }
 
+        /**
+         * Spreads grass or mycelium between full blocks and compatible shapes while preserving the target shape.
+         */
         private void spreadSurface(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
             if (!canKeepGrass(state, level, pos)) {
                 changeToDirt(state, level, pos);
@@ -298,6 +331,9 @@ public final class TerrainShapes {
             }
         }
 
+        /**
+         * Applies the material's bone meal behavior to the shape.
+         */
         private void growSurface(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
             if (!canGrowGrass(state, level, pos)) {
                 return;
@@ -335,6 +371,9 @@ public final class TerrainShapes {
             return block(material, !slab);
         }
 
+        /**
+         * Updates farmland moisture based on nearby water and rain.
+         */
         private void irrigate(BlockState state, ServerLevel level, BlockPos pos) {
             int moisture = state.getValue(FarmlandBlock.MOISTURE);
             boolean supportedCrop = level.getBlockState(pos.above()).is(BlockTags.MAINTAINS_FARMLAND);
@@ -351,6 +390,9 @@ public final class TerrainShapes {
             }
         }
 
+        /**
+         * Cushions a fall on hay or attempts to trample farmland, depending on the material.
+         */
         private boolean handleFallOn(Level level, BlockState state, BlockPos pos, Entity entity, double distance) {
             if (variant == BlockVariant.HAY_BLOCK) {
                 Blocks.HAY_BLOCK.fallOn(level, Blocks.HAY_BLOCK.defaultBlockState(), pos, entity, distance);
@@ -383,6 +425,9 @@ public final class TerrainShapes {
         return state.hasProperty(SnowyBlock.SNOWY) ? state.setValue(SnowyBlock.SNOWY, level.getBlockState(pos.above()).is(BlockTags.SNOW)) : state;
     }
 
+    /**
+     * Checks the cover above the surface without including the slab's own top face.
+     */
     private static boolean canKeepGrass(BlockState state, LevelReader level, BlockPos pos) {
         BlockState above = level.getBlockState(pos.above());
         if (state.getFluidState().is(FluidTags.WATER) || above.getFluidState().isFull()) {
@@ -391,7 +436,6 @@ public final class TerrainShapes {
         if (above.is(Blocks.SNOW) && above.getValue(SnowLayerBlock.LAYERS) == 1) {
             return true;
         }
-        // Check the cover above the surface, excluding the slab's own top face.
         return LightEngine.getLightDampeningInto(Blocks.AIR.defaultBlockState(), above, Direction.UP,
                 above.getLightDampening()) < 15;
     }
@@ -409,6 +453,9 @@ public final class TerrainShapes {
         return false;
     }
 
+    /**
+     * Connects shared terrain rules to stair behavior.
+     */
     private static class TerrainStairs extends StairBlock {
         private final Behavior behavior;
 
@@ -489,6 +536,9 @@ public final class TerrainShapes {
         }
     }
 
+    /**
+     * Connects shared terrain rules to slab behavior.
+     */
     private static class TerrainSlab extends SlabBlock {
         private final Behavior behavior;
 
@@ -568,6 +618,9 @@ public final class TerrainShapes {
         }
     }
 
+    /**
+     * Adds a snowy block state to a terrain slab.
+     */
     private static class SnowySlab extends TerrainSlab {
         SnowySlab(Properties properties, Behavior behavior) {
             super(properties, behavior);
@@ -581,6 +634,9 @@ public final class TerrainShapes {
         }
     }
 
+    /**
+     * Adds a snowy block state to a terrain stair.
+     */
     private static class SnowyStairs extends TerrainStairs {
         SnowyStairs(BlockState source, Properties properties, Behavior behavior) {
             super(source, properties, behavior);
@@ -618,6 +674,9 @@ public final class TerrainShapes {
         }
     }
 
+    /**
+     * Shares bone meal checks and effects between stairs and slabs.
+     */
     private interface FertilizableTerrain extends BonemealableBlock {
         Behavior behavior();
 
@@ -685,13 +744,18 @@ public final class TerrainShapes {
         }
     }
 
+    /**
+     * Represents a farmland stair with moisture and fertility properties for crop growth.
+     */
     private static final class FarmlandStairs extends TerrainStairs {
         FarmlandStairs(BlockState source, Properties properties) {
             super(source, properties, new Behavior(BlockVariant.FARMLAND, false));
             registerDefaultState(defaultBlockState().setValue(FarmlandBlock.MOISTURE, 0));
         }
 
-        // NeoForge uses this hook for the hydration bonus when crops grow.
+        /**
+         * Exposes hydration to NeoForge's crop growth calculation.
+         */
         public boolean isFertile(BlockState state, BlockGetter level, BlockPos pos) {
             return state.getValue(FarmlandBlock.MOISTURE) > 0;
         }
@@ -703,13 +767,18 @@ public final class TerrainShapes {
         }
     }
 
+    /**
+     * Represents a farmland slab with moisture and fertility properties for crop growth.
+     */
     private static final class FarmlandSlab extends TerrainSlab {
         FarmlandSlab(Properties properties) {
             super(properties, new Behavior(BlockVariant.FARMLAND, true));
             registerDefaultState(defaultBlockState().setValue(FarmlandBlock.MOISTURE, 0));
         }
 
-        // NeoForge uses this hook for the hydration bonus when crops grow.
+        /**
+         * Exposes hydration to NeoForge's crop growth calculation.
+         */
         public boolean isFertile(BlockState state, BlockGetter level, BlockPos pos) {
             return state.getValue(FarmlandBlock.MOISTURE) > 0;
         }

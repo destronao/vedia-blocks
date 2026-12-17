@@ -12,6 +12,17 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/**
+ * Describes a wood variant and its textures for Fabric and NeoForge.
+ * <p>The catalog distinguishes logs with growth rings from wood that uses the same texture on every face.
+ *
+ * @param sourceId vanilla block registry path
+ * @param source vanilla block this variant is based on
+ * @param sideTexture texture for the vertical faces
+ * @param endTexture texture for the top and bottom faces
+ * @param cutEndTexture texture for the horizontal stair tread
+ * @param cutSideTexture texture for the vertical stair riser
+ */
 public record WoodVariant(
         String sourceId,
         Block source,
@@ -26,6 +37,9 @@ public record WoodVariant(
     private static final Map<String, WoodVariant> BY_SOURCE_ID = ALL.stream()
             .collect(Collectors.toUnmodifiableMap(WoodVariant::sourceId, Function.identity()));
 
+    /**
+     * Builds the catalog in creative tab order.
+     */
     private static List<WoodVariant> createCatalog() {
         List<WoodVariant> woods = new ArrayList<>();
 
@@ -61,6 +75,9 @@ public record WoodVariant(
         return List.copyOf(woods);
     }
 
+    /**
+     * Adds a wood family's log and wood blocks and their stripped counterparts.
+     */
     private static void addFamily(List<WoodVariant> woods,
                                   Block log, Block wood,
                                   Block strippedLog, Block strippedWood) {
@@ -70,6 +87,9 @@ public record WoodVariant(
         woods.add(fullWood(strippedWood, id(strippedLog)));
     }
 
+    /**
+     * Uses growth rings for the ends and a cut texture for the riser when one is available.
+     */
     private static WoodVariant trunk(Block source, boolean useCutTexture) {
         String id = id(source);
         String side = "minecraft:block/" + id;
@@ -81,6 +101,9 @@ public record WoodVariant(
         return new WoodVariant(id, source, side, rings, rings, cut);
     }
 
+    /**
+     * Reuses the matching log's side texture on every face of the wood block.
+     */
     private static WoodVariant fullWood(Block source, String logId) {
         String side = "minecraft:block/" + logId;
         return new WoodVariant(id(source), source, side, side, side, side);
@@ -90,15 +113,26 @@ public record WoodVariant(
         return BuiltInRegistries.BLOCK.getKey(source).getPath();
     }
 
+    /**
+     * Creates wood strength and sound properties and retains the original block's ability to ignite.
+     */
     public BlockBehaviour.Properties newProperties() {
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD);
         return source.defaultBlockState().ignitedByLava() ? properties.ignitedByLava() : properties;
     }
 
+    /**
+     * Copies the original block's note block instrument to the shape.
+     */
     public BlockBehaviour.Properties newShapeProperties() {
         return newProperties().instrument(source.defaultBlockState().instrument());
     }
 
+    /**
+     * Looks up the stripped counterpart in the catalog.
+     *
+     * @return the stripped variant, or {@code null} if there is none
+     */
     public WoodVariant strippedVariant() {
         return BY_SOURCE_ID.get("stripped_" + sourceId);
     }
@@ -111,6 +145,9 @@ public record WoodVariant(
         return sourceId + "_slab";
     }
 
+    /**
+     * Returns whether this variant has a fence, fence gate, and wall. Logs and stems are excluded; bamboo has these shapes.
+     */
     public boolean hasFence() {
         return !sourceId.endsWith("_log") && !sourceId.endsWith("_stem");
     }

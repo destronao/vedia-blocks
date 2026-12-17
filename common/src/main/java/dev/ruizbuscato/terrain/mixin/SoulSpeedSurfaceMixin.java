@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Identifies the shape an entity is standing on when applying Soul Speed.
+ */
 @Mixin(MovementAffectedByPredicate.class)
 abstract class SoulSpeedSurfaceMixin {
     @Redirect(method = "matches", at = @At(value = "INVOKE",

@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Lets hanging roots attach beneath rooted dirt slabs and stairs.
+ */
 @Mixin(HangingRootsBlock.class)
 abstract class HangingRootsMixin {
     @Redirect(method = "canSurvive", at = @At(value = "INVOKE",

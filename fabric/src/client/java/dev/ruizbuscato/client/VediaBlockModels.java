@@ -22,6 +22,10 @@ import net.minecraft.world.level.block.Block;
 
 import java.util.Optional;
 
+/**
+ * Generates block states and inventory models for both loaders.
+ * Uses Minecraft's templates and delegates custom surface geometry to {@link SurfaceBlockModels}.
+ */
 public class VediaBlockModels extends FabricModelProvider {
     public VediaBlockModels(FabricPackOutput output) {
         super(output);
@@ -60,6 +64,9 @@ public class VediaBlockModels extends FabricModelProvider {
         }
     }
 
+    /**
+     * Generates models at increasing heights for sand and gravel, with a full cube at eight layers.
+     */
     private void generateLayerModels(BlockModelGenerators models, Block material) {
         Block layer = VediaBlocks.layerFor(material);
         Material texture = material("minecraft:block/" + BuiltInRegistries.BLOCK.getKey(material).getPath());
@@ -81,6 +88,9 @@ public class VediaBlockModels extends FabricModelProvider {
         models.registerSimpleItemModel(layer, ModelLocationUtils.getModelLocation(layer, "_height2"));
     }
 
+    /**
+     * Maps the wood's cut textures onto straight, inner, and outer stair models.
+     */
     private void generateStairsModel(BlockModelGenerators models, WoodVariant wood) {
         Block stairs = VediaBlocks.stairsFor(wood);
 
@@ -169,6 +179,9 @@ public class VediaBlockModels extends FabricModelProvider {
         models.registerSimpleItemModel(gate, closed);
     }
 
+    /**
+     * Generates the post, low and tall sides, and inventory model using the existing wood texture.
+     */
     private void generateWallModel(BlockModelGenerators models, WoodVariant wood) {
         Block wall = VediaBlocks.wallFor(wood);
         TextureMapping textures = new TextureMapping()
@@ -201,6 +214,5 @@ public class VediaBlockModels extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators models) {
-        // Los modelos de bloque también se usan en el inventario.
     }
 }

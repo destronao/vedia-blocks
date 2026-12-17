@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Extends the material check so nylium shapes can participate in Nether vegetation placement.
+ */
 @Mixin(MatchingBlocksPredicate.class)
 abstract class NyliumBonemealMixin {
     @Redirect(method = "test(Lnet/minecraft/world/level/block/state/BlockState;)Z", at = @At(value = "INVOKE",

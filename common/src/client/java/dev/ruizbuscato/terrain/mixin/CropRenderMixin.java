@@ -11,6 +11,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+/**
+ * Applies the model that aligns crops and vegetation with their support in the vanilla renderer.
+ */
 @Mixin(ModelBlockRenderer.class)
 abstract class CropRenderMixin {
     @ModifyVariable(method = "tesselateBlock", at = @At("HEAD"), argsOnly = true, name = {"model", "arg7", "arg8"})

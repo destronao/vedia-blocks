@@ -12,9 +12,15 @@ import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.Vec3;
 
+/**
+ * Calculates where stalactites attach underneath dripstone slabs and stairs.
+ * Every segment uses the same anchor at the top of the column so the joints stay aligned.
+ */
 public final class DripstoneSupport {
-    // Keep the 12-pixel-wide base inside the block even when it hangs from one quarter.
     private static final double ANCHOR_OFFSET = 2.0 / 16.0;
+    /**
+     * Offset for a stalactite attached to the underside of an upper slab.
+     */
     private static final Vec3 HIGH_SLAB_OFFSET = new Vec3(0, 0.5, 0);
 
     private DripstoneSupport() {}
@@ -23,12 +29,14 @@ public final class DripstoneSupport {
         return !state.is(Blocks.DRIPSTONE_BLOCK) && TerrainVegetation.originalMaterial(state).is(Blocks.DRIPSTONE_BLOCK);
     }
 
+    /**
+     * Calculates the offset for the entire stalactite from its top attachment.
+     */
     public static Vec3 offset(BlockGetter level, BlockPos pos, BlockState state) {
         if (!isStalactite(state)) {
             return Vec3.ZERO;
         }
 
-        // All segments in one column use the same attachment so the joints stay aligned.
         var ceilingPos = pos.mutable().move(Direction.UP);
         BlockState ceiling = level.getBlockState(ceilingPos);
         while (ceilingPos.getY() < level.getMaxY() && isStalactite(ceiling)) {
@@ -51,6 +59,9 @@ public final class DripstoneSupport {
         return state.is(Blocks.POINTED_DRIPSTONE) && state.getValue(SpeleothemBlock.TIP_DIRECTION) == Direction.DOWN;
     }
 
+    /**
+     * Chooses a support quadrant that keeps the twelve-pixel-wide base within the block.
+     */
     private static Vec3 stairAttachment(BlockGetter level, BlockPos pos, BlockState ceiling, Vec3 natural) {
         var shape = ceiling.getShape(level, pos);
         Vec3 closest = Vec3.ZERO;

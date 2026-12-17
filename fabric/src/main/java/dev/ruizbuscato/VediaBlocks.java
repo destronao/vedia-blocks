@@ -26,6 +26,10 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
+/**
+ * Fabric entry point. Registers blocks and items, sets up fire behavior and tool transforms,
+ * and gives the data generator access to the registered catalog.
+ */
 public class VediaBlocks implements ModInitializer {
 	public static final String MOD_ID = WoodVariant.NAMESPACE;
 
@@ -38,6 +42,9 @@ public class VediaBlocks implements ModInitializer {
 	private static final Map<BlockVariant, Block> MATERIAL_SLABS = new LinkedHashMap<>();
 	private static final Map<Block, Block> GRANULAR_LAYERS = new LinkedHashMap<>();
 
+	/**
+	 * Registers shapes, copies fire values from the original materials, and enables tool interactions.
+	 */
 	@Override
 	public void onInitialize() {
 		for (WoodVariant wood : WoodVariant.ALL) {
@@ -108,14 +115,23 @@ public class VediaBlocks implements ModInitializer {
 		return WOOD_SLABS.get(wood);
 	}
 
+	/**
+	 * Returns the registered wall for this variant, or {@code null} if it has no wall.
+	 */
 	public static Block wallFor(WoodVariant wood) {
 		return WOOD_WALLS.get(wood);
 	}
 
+	/**
+	 * Returns the registered fence for this variant, or {@code null} if it has no fence.
+	 */
 	public static Block fenceFor(WoodVariant wood) {
 		return WOOD_FENCES.get(wood);
 	}
 
+	/**
+	 * Returns the registered fence gate for this variant, or {@code null} if it has no fence gate.
+	 */
 	public static Block fenceGateFor(WoodVariant wood) {
 		return WOOD_FENCE_GATES.get(wood);
 	}
@@ -128,6 +144,9 @@ public class VediaBlocks implements ModInitializer {
 		return MATERIAL_SLABS.get(variant);
 	}
 
+	/**
+	 * Passes each shape and its original block to the consumer for flammability lookup.
+	 */
 	public static void forEachFireMaterial(BiConsumer<Block, Block> consumer) {
 		for (WoodVariant wood : WoodVariant.ALL) {
 			consumer.accept(stairsFor(wood), wood.source());

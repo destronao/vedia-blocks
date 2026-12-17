@@ -20,6 +20,10 @@ import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.SnowyBlock;
 import net.minecraft.world.level.block.StairBlock;
 
+/**
+ * Generates quadrant-based models for terrain, farmland, snowy grass, and glass.
+ * Upside-down stair geometry is rotated before textures are assigned.
+ */
 final class SurfaceBlockModels {
     private static final int ALL_QUARTERS = 0b1111;
     private static final int STRAIGHT_STEP = 0b1010;
@@ -42,6 +46,9 @@ final class SurfaceBlockModels {
         }
     }
 
+    /**
+     * Selects straight, inner, and outer models based on the stair half and orientation.
+     */
     private static void generateStairs(BlockModelGenerators models, BlockVariant variant) {
         Block stairs = VediaBlocks.stairsFor(variant);
         Identifier straight = upload(models, stairs, "", variant, ALL_QUARTERS, STRAIGHT_STEP, "stairs");
@@ -58,6 +65,9 @@ final class SurfaceBlockModels {
         registerItem(models, stairs, straight, variant);
     }
 
+    /**
+     * Adds a model suffix for snowy terrain or fully hydrated farmland.
+     */
     private static BlockModelDefinitionGenerator withSurfaceState(BlockModelDefinitionGenerator states, BlockVariant variant) {
         if (variant.hasSnowySurface()) {
             return ((MultiVariantGenerator) states).with(PropertyDispatch.modify(SnowyBlock.SNOWY)
@@ -104,6 +114,9 @@ final class SurfaceBlockModels {
 
     private enum Surface { DRY, MOIST, SNOWY }
 
+    /**
+     * Builds a model from per-layer occupancy masks and the terrain textures.
+     */
     private static JsonObject createModel(BlockVariant variant, int[] layers, String parent, boolean inverted, Surface surface) {
         boolean snowy = surface == Surface.SNOWY;
         boolean tintedGrass = variant == BlockVariant.GRASS_BLOCK && !snowy;
@@ -152,6 +165,10 @@ final class SurfaceBlockModels {
         }
     }
 
+    /**
+     * Emits only the exposed faces of a quadrant. For inverted models, remaps faces and UVs to keep grass or nylium
+     * on the top edge and dirt or netherrack on the underside.
+     */
     private static void addQuarter(JsonArray elements, int[] layers, int x, int layer, int z,
                                    BlockVariant variant, boolean inverted, boolean tintedGrass) {
         boolean exposedTop = !occupied(layers, x, layer + 1, z);
@@ -242,6 +259,9 @@ final class SurfaceBlockModels {
         return face;
     }
 
+    /**
+     * Converts the local quadrant to model coordinates, baking the rotation into upside-down stair geometry.
+     */
     private static JsonObject element(int x, int bottom, int top, int z, JsonObject faces, boolean inverted) {
         if (inverted) {
             int oldBottom = bottom;

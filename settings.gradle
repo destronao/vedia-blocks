@@ -21,6 +21,5 @@ pluginManagement {
 	}
 }
 
-// Should match your modid
 rootProject.name = 'vedia-blocks'
 include('fabric', 'common', 'neoforge')

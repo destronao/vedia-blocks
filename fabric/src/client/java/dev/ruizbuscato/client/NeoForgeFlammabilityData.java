@@ -12,6 +12,9 @@ import net.minecraft.data.PackOutput;
 import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
 
+/**
+ * Serializes ignition and burn odds from the corresponding vanilla blocks for NeoForge.
+ */
 final class NeoForgeFlammabilityData implements DataProvider {
     private final Path path;
 

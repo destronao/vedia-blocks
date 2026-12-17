@@ -24,6 +24,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.function.Predicate;
 
+/**
+ * Lets regular and pale moss spread across terrain shapes on the server.
+ * Replacing the material preserves the original geometry.
+ */
 @Mixin(VegetationPatchFeature.class)
 abstract class MossPatchMixin {
     @Shadow @Final protected Holder<BlockStateProvider> groundState;

@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Uses the support's base material when applying vanilla mushroom soil and lighting rules.
+ */
 @Mixin(MushroomBlock.class)
 abstract class MushroomSlabMixin {
     @ModifyVariable(method = "mayPlaceOn", at = @At("HEAD"), argsOnly = true, name = {"state", "arg0", "arg1"})

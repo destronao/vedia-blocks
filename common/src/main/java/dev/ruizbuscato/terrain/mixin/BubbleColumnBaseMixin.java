@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Adapts the support check and direction of bubble columns to the mod's waterlogged shapes.
+ */
 @Mixin(BubbleColumnBlock.class)
 abstract class BubbleColumnBaseMixin {
     @ModifyVariable(method = "getColumnState", at = @At("HEAD"), argsOnly = true, name = {"belowState", "arg1"})

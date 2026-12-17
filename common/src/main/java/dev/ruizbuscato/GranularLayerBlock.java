@@ -21,6 +21,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
 
+/**
+ * Represents one to eight stackable layers of sand, red sand, or gravel.
+ * The layer count determines the height, and the block inherits the original material's gravity.
+ */
 public final class GranularLayerBlock extends FallingBlock {
     public static final List<Block> MATERIALS = List.of(Blocks.SAND, Blocks.RED_SAND, Blocks.GRAVEL);
     public static final int MAX_LAYERS = 8;
@@ -38,6 +42,9 @@ public final class GranularLayerBlock extends FallingBlock {
         return BuiltInRegistries.BLOCK.getKey(material).getPath() + "_layer";
     }
 
+    /**
+     * Copies the material properties while giving the new block its own loot table.
+     */
     public static Properties properties(Block material) {
         return BlockBehaviour.Properties.ofLegacyCopy(material);
     }
@@ -64,22 +71,30 @@ public final class GranularLayerBlock extends FallingBlock {
         return isFree(below) || Block.isFaceFull(below.getCollisionShape(level, belowPos), Direction.UP);
     }
 
+    /**
+     * Applies vanilla gravity or breaks the layer when a partial surface stops the entity without supporting it.
+     */
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.canSurvive(level, pos)) {
             super.tick(state, level, pos, random);
         } else {
-            // A partial block can stop the falling entity without providing a full surface for the layer.
             level.destroyBlock(pos, true);
         }
     }
 
+    /**
+     * Lets the player add another layer of the same material from above until the maximum is reached.
+     */
     @Override
     protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         return context.getItemInHand().is(asItem()) && state.getValue(LAYERS) < MAX_LAYERS
                 && (!context.replacingClickedOnBlock() || context.getClickedFace() == Direction.UP);
     }
 
+    /**
+     * Places the first layer or increases the layer count within the same cell.
+     */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState existing = context.getLevel().getBlockState(context.getClickedPos());

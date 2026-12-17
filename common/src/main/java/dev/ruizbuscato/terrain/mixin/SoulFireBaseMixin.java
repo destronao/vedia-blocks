@@ -7,6 +7,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+/**
+ * Recognizes soul sand and soul soil slabs and stairs as support for soul fire.
+ */
 @Mixin(SoulFireBlock.class)
 abstract class SoulFireBaseMixin {
     @ModifyVariable(method = "canSurviveOnBlock", at = @At("HEAD"), argsOnly = true, name = {"state", "arg0"})

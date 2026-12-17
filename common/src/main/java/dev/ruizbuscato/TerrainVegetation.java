@@ -28,6 +28,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Maps the mod's shapes to the vanilla materials they represent.
+ * <p>Calculates the offsets used by rendering, selection, and collision to align plants, snow, and fire
+ * with partial surfaces.
+ */
 public final class TerrainVegetation {
     private static final Map<Block, BlockState> SOILS = new ConcurrentHashMap<>();
     private static final double STEP_CLEARANCE = 0.125;
@@ -37,11 +42,17 @@ public final class TerrainVegetation {
 
     private TerrainVegetation() {}
 
+    /**
+     * Maps a registered shape to the default state of its vanilla material.
+     */
     static <T extends Block> T register(T shape, BlockVariant variant) {
         SOILS.put(shape, variant.source().defaultBlockState());
         return shape;
     }
 
+    /**
+     * Uses vanilla soul sand or magma as the bubble column base when the matching shape is waterlogged.
+     */
     public static BlockState bubbleColumnBase(BlockState state) {
         if (state.hasProperty(SlabBlock.WATERLOGGED) && state.getValue(SlabBlock.WATERLOGGED)) {
             BlockState material = SOILS.get(state.getBlock());
@@ -52,6 +63,9 @@ public final class TerrainVegetation {
         return state;
     }
 
+    /**
+     * Resolves the vanilla material of a dry shape. Returns the supplied state if it contains fluid.
+     */
     public static BlockState baseSoil(BlockState state) {
         if (!state.getFluidState().isEmpty()) {
             return state;
@@ -59,6 +73,9 @@ public final class TerrainVegetation {
         return originalMaterial(state);
     }
 
+    /**
+     * Returns the vanilla state associated with a shape, including waterlogged shapes.
+     */
     public static BlockState originalMaterial(BlockState state) {
         return SOILS.getOrDefault(state.getBlock(), state);
     }
@@ -68,6 +85,9 @@ public final class TerrainVegetation {
                 && soil.getFluidState().isEmpty();
     }
 
+    /**
+     * Removes the empty quadrant from the vanilla outline of three-segment ground cover.
+     */
     public static VoxelShape groundCoverOutline(BlockGetter level, BlockPos pos, BlockState plant, VoxelShape outline) {
         if (!(plant.getBlock() instanceof SegmentableBlock segments) || !canSupportGroundCover(level.getBlockState(pos.below()))) {
             return outline;
@@ -78,7 +98,6 @@ public final class TerrainVegetation {
             return outline;
         }
 
-        // Vanilla uses a bounding box for three sections. Omit the unoccupied quarter when following the stairs.
         for (int i = 0; i < amount; i++) {
             facing = facing.getCounterClockWise();
         }
@@ -89,6 +108,9 @@ public final class TerrainVegetation {
         return state.hasProperty(SnowyBlock.SNOWY) && baseSoil(state) != state;
     }
 
+    /**
+     * Returns a mask of the quadrants where vegetation, snow, or fire should move down by half a block.
+     */
     public static int lowPlantQuarters(BlockGetter level, BlockPos pos, BlockState plant) {
         if (plant.getBlock() instanceof CropBlock) {
             return TerrainShapes.lowCropQuarters(level, pos.below());
@@ -121,6 +143,9 @@ public final class TerrainVegetation {
         return !state.is(Blocks.ROOTED_DIRT) && originalMaterial(state).is(Blocks.ROOTED_DIRT);
     }
 
+    /**
+     * Returns a mask of the quadrants where hanging roots should move up to meet their support.
+     */
     public static int raisedRootQuarters(BlockGetter level, BlockPos pos, BlockState plant) {
         if (!plant.is(Blocks.HANGING_ROOTS)) {
             return 0;
@@ -149,6 +174,10 @@ public final class TerrainVegetation {
         return raised;
     }
 
+    /**
+     * Aligns the plant with its support's actual height. Uses the lower half of double plants as the origin
+     * and retains the seeded quadrant so existing plants keep their position.
+     */
     public static Vec3 plantOffset(BlockGetter level, BlockPos pos, BlockState plant) {
         if (plant.is(Blocks.POINTED_DRIPSTONE)) {
             return DripstoneSupport.offset(level, pos, plant);
@@ -174,7 +203,6 @@ public final class TerrainVegetation {
             return Vec3.ZERO;
         }
 
-        // Retain the plant's vanilla quadrant. Centered plants get a stable quadrant of their own.
         Vec3 natural = plant.getOffset(pos);
         Vec3 rootOffset = plant.getOffset(base);
         double x = rootOffset.x;
@@ -185,7 +213,6 @@ public final class TerrainVegetation {
             z = clearStepEdge(z, (seed & 2L) == 0);
         }
 
-        // The shape already accounts for the facing, straight/inner/outer shape and half.
         double height = soil.getShape(level, soilPos).max(Direction.Axis.Y, 0.5 + z, 0.5 + x);
         return new Vec3(x - natural.x, height - 1, z - natural.z);
     }
@@ -198,6 +225,9 @@ public final class TerrainVegetation {
         return side * STEP_CLEARANCE;
     }
 
+    /**
+     * Uses the lower half's position as the origin for two-block-tall plants.
+     */
     private static BlockPos plantBase(BlockGetter level, BlockPos pos, BlockState plant) {
         if (plant.getBlock() instanceof DoublePlantBlock && plant.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {
             BlockState lower = level.getBlockState(pos.below());

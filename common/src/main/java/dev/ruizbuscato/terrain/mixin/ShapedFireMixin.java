@@ -13,6 +13,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Adjusts fire support on partial blocks and checks their original material for infinite burning.
+ */
 @Mixin(FireBlock.class)
 abstract class ShapedFireMixin {
     @Redirect(method = {

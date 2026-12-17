@@ -13,6 +13,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Preserves the layer count in drops after a failed landing and keeps double slabs from becoming waterlogged on landing.
+ */
 @Mixin(FallingBlockEntity.class)
 abstract class GranularFallMixin {
     @Redirect(method = "tick", at = @At(value = "INVOKE", target =

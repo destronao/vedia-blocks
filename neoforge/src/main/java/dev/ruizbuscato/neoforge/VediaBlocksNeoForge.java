@@ -24,6 +24,10 @@ import net.neoforged.neoforge.fluids.FluidInteractionRegistry;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+/**
+ * NeoForge entry point. Registers blocks and items from the shared catalogs, adds them to the
+ * creative tab, and lets shaped soul soil participate in basalt formation.
+ */
 @Mod("vedia_blocks")
 public class VediaBlocksNeoForge {
     private static final DeferredRegister.Blocks BLOCKS =
@@ -31,6 +35,9 @@ public class VediaBlocksNeoForge {
     private static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(WoodVariant.NAMESPACE);
 
+    /**
+     * Registers the catalog's shapes and subscribes their event handlers to the mod event bus.
+     */
     public VediaBlocksNeoForge(IEventBus modBus) {
         for (WoodVariant wood : WoodVariant.ALL) {
             DeferredBlock<StairBlock> stairs = BLOCKS.registerBlock(
@@ -93,6 +100,9 @@ public class VediaBlocksNeoForge {
         modBus.addListener(this::registerBasaltInteraction);
     }
 
+    /**
+     * Enables basalt formation over shaped soul soil when lava touches blue ice.
+     */
     private void registerBasaltInteraction(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> FluidInteractionRegistry.addInteraction(NeoForgeMod.LAVA_TYPE.value(),
                 new FluidInteractionRegistry.InteractionInformation((level, lavaPos, neighbor, fluid) -> {

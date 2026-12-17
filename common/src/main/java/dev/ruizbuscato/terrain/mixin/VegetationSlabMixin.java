@@ -7,6 +7,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
+/**
+ * Uses the original material of a compatible shape when applying vanilla plant survival rules.
+ */
 @Mixin(VegetationBlock.class)
 abstract class VegetationSlabMixin {
     @ModifyArg(method = "canSurvive", at = @At(value = "INVOKE", target =

@@ -14,9 +14,15 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+/**
+ * Defines how glass slabs and stairs handle shared faces, lighting, and transparency.
+ */
 final class GlassShapes {
     private GlassShapes() {}
 
+    /**
+     * Returns whether a piece of the same glass completely covers the shared face so it can be skipped during rendering.
+     */
     private static boolean coversFace(Block material, BlockState state, BlockState neighbor, Direction direction) {
         Block block = neighbor.getBlock();
         Block otherMaterial = switch (block) {

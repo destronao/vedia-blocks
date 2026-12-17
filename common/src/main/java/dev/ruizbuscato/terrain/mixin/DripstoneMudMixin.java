@@ -12,6 +12,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Lets dripstone dry mud slabs and stairs into clay while preserving their shape.
+ * The search starts at the topmost stalactite and finds the mud above its support block.
+ */
 @Mixin(PointedDripstoneBlock.class)
 abstract class DripstoneMudMixin {
     @Redirect(method = {"lambda$getFluidAboveStalactite$0", "maybeTransferFluid"}, at = @At(value = "INVOKE",
@@ -24,7 +28,6 @@ abstract class DripstoneMudMixin {
             target = "Lnet/minecraft/world/level/block/Block;defaultBlockState()Lnet/minecraft/world/level/block/state/BlockState;"))
     private static BlockState vediaBlocks$driedClay(Block clay, BlockState state, ServerLevel level,
                                                     BlockPos pos, float randomValue) {
-        // The transfer starts at the topmost dripstone. The mud is above its support.
         return TerrainShapes.replaceMaterial(level.getBlockState(pos.above(2)), BlockVariant.CLAY);
     }
 }

@@ -7,6 +7,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+/**
+ * Recognizes nearby nylium shapes when checking and applying bone meal conversion of netherrack.
+ */
 @Mixin(NetherrackBlock.class)
 abstract class NetherrackBonemealMixin {
     @ModifyVariable(method = {"lambda$isValidBonemealTarget$0", "lambda$performBonemeal$0", "lambda$performBonemeal$1"},

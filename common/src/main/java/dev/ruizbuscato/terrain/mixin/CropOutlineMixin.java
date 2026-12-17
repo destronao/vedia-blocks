@@ -16,6 +16,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * Adjusts selection outlines to the height of plants and roots on partial shapes.
+ * Also allows collision checks for snow layers that extend outside their logical block cell.
+ */
 @Mixin(BlockBehaviour.BlockStateBase.class)
 abstract class CropOutlineMixin {
     @Inject(method = "getShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;",

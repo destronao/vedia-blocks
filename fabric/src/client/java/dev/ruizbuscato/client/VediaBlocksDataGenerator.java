@@ -41,6 +41,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
+/**
+ * Registers shared resource providers and NeoForge-specific data providers.
+ * Running data generation on Fabric produces models, recipes, loot tables, tags, and data maps.
+ */
 public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator generator) {
@@ -53,6 +57,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(NeoForgeFlammabilityData::new);
 	}
 
+	/**
+	 * Generates crafting recipes and their unlock criteria.
+	 */
 	private static class BlockRecipes extends FabricRecipeProvider {
 		BlockRecipes(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 			super(output, registries);
@@ -119,6 +126,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 		}
 	}
 
+	/**
+	 * Generates block loot with special cases for Silk Touch, Fortune, and double slabs.
+	 */
 	private static class BlockDrops extends FabricBlockLootSubProvider {
 		private static final Map<BlockVariant, BlockVariant> SOIL_DROPS = Map.of(
 				BlockVariant.GRASS_BLOCK, BlockVariant.DIRT,
@@ -195,6 +205,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 					.add(pieces.otherwise(applyExplosionDecay(slab, fallback))));
 		}
 
+		/**
+		 * Applies the flint chance. For gravel slabs, flint is available only from a double slab.
+		 */
 		private LootTable.Builder gravelDrops(Block block, boolean slab) {
 			var flint = LootItem.lootTableItem(Items.FLINT).when(doesNotHaveSilkTouch());
 			var pieces = LootItem.lootTableItem(block);
@@ -213,6 +226,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 					.hasProperty(SlabBlock.TYPE, SlabType.DOUBLE));
 		}
 
+		/**
+		 * Drops the number of layers in the broken block's state.
+		 */
 		private LootTable.Builder layerDrops(Block layer) {
 			var item = LootItem.lootTableItem(layer);
 			for (int count = 2; count <= GranularLayerBlock.MAX_LAYERS; count++) {
@@ -244,6 +260,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 		}
 	}
 
+	/**
+	 * Adds shapes to the tags used for tools, connections, crops, and other vanilla behavior.
+	 */
 	private static class BlockTagsProvider extends TagsProvider<Block> {
 		BlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 			super(output, Registries.BLOCK, registries);
