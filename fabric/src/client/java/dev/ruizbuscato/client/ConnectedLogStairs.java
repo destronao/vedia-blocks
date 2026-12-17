@@ -45,6 +45,8 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
     private static final float EPSILON = MutableQuadView.CULL_FACE_EPSILON;
     private static final float CENTER_HALF_WIDTH = 0.5F;
     private static final float QUARTER_CENTER = 0.25F;
+    private static final float BARK_BORDER_U = 1F / 16F;
+    private static final float SEAM_PROBE = 1F / 32F;
 
     private final Block log;
     private final Block stair;
@@ -245,12 +247,13 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
         /**
          * Splits a wall at the ring diagonals, the center of the group and the neighboring tread boundary.
          */
-        float[] boundaries(Direction.Axis axis, float normal, float min, float max) {
+        float[] boundaries(Direction.Axis axis, float normal, float min, float max, CutEdges edges) {
             float normalCenter = axis == Direction.Axis.X ? centerX : centerZ;
             float tangentCenter = axis == Direction.Axis.X ? centerZ : centerX;
             float distance = Math.abs(normal - normalCenter);
             float[] positions = {min, max, 0.5F, tangentCenter - distance, tangentCenter + distance,
-                    tangentCenter - CENTER_HALF_WIDTH, tangentCenter + CENTER_HALF_WIDTH};
+                    tangentCenter - CENTER_HALF_WIDTH, tangentCenter + CENTER_HALF_WIDTH,
+                    edges.startLimit(), edges.endLimit()};
             Arrays.sort(positions);
             float[] result = new float[positions.length];
             int count = 0;
@@ -297,7 +300,9 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
             return true;
         }
 
-        float[] boundaries = square.boundaries(axis, normal, min, max);
+        SurfaceHeight surface = (sampleX, sampleZ) -> woodSurfaceHeight(level, pos, sampleX, sampleZ);
+        CutEdges edges = joinedCutEdges(quad, original, face, normal, min, max, surface);
+        float[] boundaries = square.boundaries(axis, normal, min, max, edges);
         Material.Baked previous = null;
         float start = min;
         boolean split = false;
@@ -311,8 +316,10 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
             float x = alongZ ? normal : tangent;
             float z = alongZ ? tangent : normal;
             boolean exposed = cutFace || bordersLowTread(level, pos, face, x, z);
-            Material.Baked material = exposed ? exposedMaterial(square, face, x, z,
-                    (sampleX, sampleZ) -> woodSurfaceHeight(level, pos, sampleX, sampleZ)) : null;
+            Material.Baked material = exposed ? exposedMaterial(square, face, x, z, surface) : null;
+            if (material == cut && edges.contains(tangent)) {
+                material = strippedCut;
+            }
             if (i > 0 && material != previous) {
                 fragments.add(quad, original, previous, alongZ, min, start, left);
                 start = left;
@@ -329,6 +336,46 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
             replaceSprite(quad, original, previous);
         }
         return true;
+    }
+
+    /** Keeps the bark pixel at an outside edge and uses stripped cut grain where the same wall continues. */
+    private CutEdges joinedCutEdges(MutableQuadView quad, TextureAtlasSprite sprite, Direction face,
+                                   float normal, float min, float max, SurfaceHeight surface) {
+        if (cut.sprite() == strippedCut.sprite()) {
+            return new CutEdges(min, max);
+        }
+        boolean alongZ = face.getAxis() == Direction.Axis.X;
+        float firstU = (quad.u(0) - sprite.getU0()) / (sprite.getU1() - sprite.getU0());
+        float thirdU = (quad.u(2) - sprite.getU0()) / (sprite.getU1() - sprite.getU0());
+        boolean firstAtMin = Math.abs((alongZ ? quad.z(0) : quad.x(0)) - min) <= EPSILON;
+        float minU = firstAtMin ? firstU : thirdU;
+        float maxU = firstAtMin ? thirdU : firstU;
+        float left = barkLimit(min, max, minU, maxU);
+        float right = barkLimit(max, min, maxU, minU);
+        return new CutEdges(left > min && continuesWall(face, normal, min - SEAM_PROBE, surface) ? left : min,
+                right < max && continuesWall(face, normal, max + SEAM_PROBE, surface) ? right : max);
+    }
+
+    private static float barkLimit(float edge, float opposite, float edgeU, float oppositeU) {
+        if (Math.abs(oppositeU - edgeU) <= EPSILON || (edgeU >= BARK_BORDER_U && edgeU <= 1F - BARK_BORDER_U)) {
+            return edge;
+        }
+        float limit = edgeU < BARK_BORDER_U ? BARK_BORDER_U : 1F - BARK_BORDER_U;
+        float fraction = (limit - edgeU) / (oppositeU - edgeU);
+        return edge + (opposite - edge) * Math.clamp(fraction, 0F, 1F);
+    }
+
+    private static boolean continuesWall(Direction face, float normal, float tangent, SurfaceHeight surface) {
+        float outward = face.getAxisDirection().getStep() * SEAM_PROBE;
+        boolean alongZ = face.getAxis() == Direction.Axis.X;
+        return alongZ ? surface.at(normal - outward, tangent) == 1D && surface.at(normal + outward, tangent) == 0.5D
+                : surface.at(tangent, normal - outward) == 1D && surface.at(tangent, normal + outward) == 0.5D;
+    }
+
+    private record CutEdges(float startLimit, float endLimit) {
+        boolean contains(float tangent) {
+            return tangent < startLimit || tangent > endLimit;
+        }
     }
 
     private Material.Baked exposedMaterial(Square square, Direction face, float x, float z, SurfaceHeight surface) {
