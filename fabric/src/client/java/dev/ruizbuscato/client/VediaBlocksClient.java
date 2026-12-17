@@ -14,6 +14,7 @@ import java.util.List;
 public class VediaBlocksClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		ConnectedLogStairs.register();
 		BlockColorRegistry.register(List.of(BlockTintSources.grassBlock()),
 				VediaBlocks.stairsFor(BlockVariant.GRASS_BLOCK), VediaBlocks.slabFor(BlockVariant.GRASS_BLOCK));
 	}
