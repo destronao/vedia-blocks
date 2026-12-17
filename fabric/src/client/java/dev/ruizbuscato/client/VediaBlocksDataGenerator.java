@@ -74,6 +74,7 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 						stairs(VediaBlocks.stairsFor(wood), wood.source());
 						slab(RecipeCategory.BUILDING_BLOCKS, VediaBlocks.slabFor(wood), wood.source());
 						if (wood.hasFence()) {
+							wall(RecipeCategory.BUILDING_BLOCKS, VediaBlocks.wallFor(wood), wood.source());
 							fenceBuilder(VediaBlocks.fenceFor(wood), Ingredient.of(wood.source()))
 									.unlockedBy(getHasName(wood.source()), has(wood.source()))
 									.save(output);
@@ -142,6 +143,7 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 				if (wood.hasFence()) {
 					dropSelf(VediaBlocks.fenceFor(wood));
 					dropSelf(VediaBlocks.fenceGateFor(wood));
+					dropSelf(VediaBlocks.wallFor(wood));
 				}
 			}
 			for (BlockVariant variant : BlockVariant.ALL) {
@@ -253,6 +255,7 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 			var woodenSlabs = tag(BlockTags.WOODEN_SLABS);
 			var woodenFences = tag(BlockTags.WOODEN_FENCES);
 			var fenceGates = tag(BlockTags.FENCE_GATES);
+			var walls = tag(BlockTags.WALLS);
 			for (WoodVariant wood : WoodVariant.ALL) {
 				var key = VediaBlocks.slabFor(wood).builtInRegistryHolder().key();
 				axe.add(key);
@@ -261,6 +264,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 				if (wood.hasFence()) {
 					woodenFences.add(VediaBlocks.fenceFor(wood).builtInRegistryHolder().key());
 					fenceGates.add(VediaBlocks.fenceGateFor(wood).builtInRegistryHolder().key());
+					var wall = VediaBlocks.wallFor(wood).builtInRegistryHolder().key();
+					walls.add(wall);
+					axe.add(wall);
 				}
 			}
 

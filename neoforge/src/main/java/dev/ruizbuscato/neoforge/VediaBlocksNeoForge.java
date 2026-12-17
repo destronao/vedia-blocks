@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -60,6 +61,9 @@ public class VediaBlocksNeoForge {
                         wood::newProperties
                 );
                 ITEMS.registerSimpleBlockItem(gate);
+
+                DeferredBlock<WallBlock> wall = BLOCKS.registerBlock(wood.wallId(), WallBlock::new, wood::newShapeProperties);
+                ITEMS.registerSimpleBlockItem(wall);
             }
         }
 

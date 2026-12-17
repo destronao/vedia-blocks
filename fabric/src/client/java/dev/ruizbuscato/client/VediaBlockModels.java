@@ -35,6 +35,7 @@ public class VediaBlockModels extends FabricModelProvider {
             if (wood.hasFence()) {
                 generateFenceModel(models, wood);
                 generateFenceGateModel(models, wood);
+                generateWallModel(models, wood);
             }
         }
         for (BlockVariant variant : BlockVariant.ALL) {
@@ -166,6 +167,23 @@ public class VediaBlockModels extends FabricModelProvider {
                 true
         ));
         models.registerSimpleItemModel(gate, closed);
+    }
+
+    private void generateWallModel(BlockModelGenerators models, WoodVariant wood) {
+        Block wall = VediaBlocks.wallFor(wood);
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.WALL, material(wood.sideTexture()));
+
+        Identifier post = ModelTemplates.WALL_POST.create(wall, textures, models.modelOutput);
+        Identifier low = ModelTemplates.WALL_LOW_SIDE.create(wall, textures, models.modelOutput);
+        Identifier tall = ModelTemplates.WALL_TALL_SIDE.create(wall, textures, models.modelOutput);
+        Identifier inventory = ModelTemplates.WALL_INVENTORY.create(wall, textures, models.modelOutput);
+
+        models.blockStateOutput.accept(BlockModelGenerators.createWall(wall,
+                BlockModelGenerators.plainVariant(post),
+                BlockModelGenerators.plainVariant(low),
+                BlockModelGenerators.plainVariant(tall)));
+        models.registerSimpleItemModel(wall, inventory);
     }
 
     private static ModelTemplate cutTemplate(String name, String suffix) {

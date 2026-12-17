@@ -46,6 +46,8 @@ final class NeoForgeTransformData implements DataProvider {
                             new CopyPropertiesProvider(VediaBlocks.fenceFor(stripped)));
                     rules.ifTrueThenProvide(BlockPredicate.matchesBlocks(VediaBlocks.fenceGateFor(wood)),
                             new CopyPropertiesProvider(VediaBlocks.fenceGateFor(stripped)));
+                    rules.ifTrueThenProvide(BlockPredicate.matchesBlocks(VediaBlocks.wallFor(wood)),
+                            new CopyPropertiesProvider(VediaBlocks.wallFor(stripped)));
                 }
             }
         }

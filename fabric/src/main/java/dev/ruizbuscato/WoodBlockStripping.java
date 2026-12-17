@@ -25,6 +25,7 @@ final class WoodBlockStripping {
                 if (wood.hasFence()) {
                     strippedByBlock.put(VediaBlocks.fenceFor(wood), VediaBlocks.fenceFor(stripped));
                     strippedByBlock.put(VediaBlocks.fenceGateFor(wood), VediaBlocks.fenceGateFor(stripped));
+                    strippedByBlock.put(VediaBlocks.wallFor(wood), VediaBlocks.wallFor(stripped));
                 }
             }
         }

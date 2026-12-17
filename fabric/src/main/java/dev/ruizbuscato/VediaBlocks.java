@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
@@ -32,6 +33,7 @@ public class VediaBlocks implements ModInitializer {
 	private static final Map<WoodVariant, Block> WOOD_SLABS = new LinkedHashMap<>();
 	private static final Map<WoodVariant, Block> WOOD_FENCES = new LinkedHashMap<>();
 	private static final Map<WoodVariant, Block> WOOD_FENCE_GATES = new LinkedHashMap<>();
+	private static final Map<WoodVariant, Block> WOOD_WALLS = new LinkedHashMap<>();
 	private static final Map<BlockVariant, Block> MATERIAL_STAIRS = new LinkedHashMap<>();
 	private static final Map<BlockVariant, Block> MATERIAL_SLABS = new LinkedHashMap<>();
 	private static final Map<Block, Block> GRANULAR_LAYERS = new LinkedHashMap<>();
@@ -46,6 +48,7 @@ public class VediaBlocks implements ModInitializer {
 					ShapeItemProperties.wood(new Item.Properties(), wood, true)));
 			if (wood.hasFence()) {
 				WOOD_FENCES.put(wood, registerBlock(wood.fenceId(), wood.newProperties(), FenceBlock::new));
+				WOOD_WALLS.put(wood, registerBlock(wood.wallId(), wood.newShapeProperties(), WallBlock::new));
 				WOOD_FENCE_GATES.put(wood, registerBlock(wood.fenceGateId(), wood.newProperties(),
 						properties -> new FenceGateBlock(WoodType.OAK, properties)));
 			}
@@ -90,6 +93,7 @@ public class VediaBlocks implements ModInitializer {
 					WOOD_SLABS.values().forEach(slab -> tab.accept(slab.asItem()));
 					WOOD_FENCES.values().forEach(fence -> tab.accept(fence.asItem()));
 					WOOD_FENCE_GATES.values().forEach(gate -> tab.accept(gate.asItem()));
+					WOOD_WALLS.values().forEach(wall -> tab.accept(wall.asItem()));
 					MATERIAL_STAIRS.values().forEach(stairs -> tab.accept(stairs.asItem()));
 					MATERIAL_SLABS.values().forEach(slab -> tab.accept(slab.asItem()));
 					GRANULAR_LAYERS.values().forEach(layer -> tab.accept(layer.asItem()));
@@ -102,6 +106,10 @@ public class VediaBlocks implements ModInitializer {
 
 	public static Block slabFor(WoodVariant wood) {
 		return WOOD_SLABS.get(wood);
+	}
+
+	public static Block wallFor(WoodVariant wood) {
+		return WOOD_WALLS.get(wood);
 	}
 
 	public static Block fenceFor(WoodVariant wood) {
@@ -127,6 +135,7 @@ public class VediaBlocks implements ModInitializer {
 			if (wood.hasFence()) {
 				consumer.accept(fenceFor(wood), wood.source());
 				consumer.accept(fenceGateFor(wood), wood.source());
+				consumer.accept(wallFor(wood), wood.source());
 			}
 		}
 		for (BlockVariant variant : BlockVariant.ALL) {

@@ -115,6 +115,10 @@ public record WoodVariant(
         return !sourceId.endsWith("_log") && !sourceId.endsWith("_stem");
     }
 
+    public String wallId() {
+        return sourceId + "_wall";
+    }
+
     public String fenceId() {
         return sourceId + "_fence";
     }
