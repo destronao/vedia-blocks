@@ -31,6 +31,12 @@ sourceSets.main.resources.srcDir(syncSharedResources)
 tasks.named('processResources') {
     from(rootProject.file('fabric/src/main/generated'))
     exclude('.cache/**')
+
+    def modVersion = project.version
+    inputs.property("version", modVersion)
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand version: modVersion
+    }
 }
 
 neoForge {
