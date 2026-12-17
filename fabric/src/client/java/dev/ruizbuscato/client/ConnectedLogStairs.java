@@ -44,6 +44,7 @@ import java.util.function.Predicate;
 final class ConnectedLogStairs extends WrapperBlockStateModel {
     private static final float EPSILON = MutableQuadView.CULL_FACE_EPSILON;
     private static final float CENTER_HALF_WIDTH = 0.5F;
+    private static final float QUARTER_CENTER = 0.25F;
 
     private final Block log;
     private final Block stair;
@@ -310,7 +311,8 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
             float x = alongZ ? normal : tangent;
             float z = alongZ ? tangent : normal;
             boolean exposed = cutFace || bordersLowTread(level, pos, face, x, z);
-            Material.Baked material = exposed ? exposedMaterial(square, axis, x, z) : null;
+            Material.Baked material = exposed ? exposedMaterial(square, face, x, z,
+                    (sampleX, sampleZ) -> woodSurfaceHeight(level, pos, sampleX, sampleZ)) : null;
             if (i > 0 && material != previous) {
                 fragments.add(quad, original, previous, alongZ, min, start, left);
                 start = left;
@@ -329,11 +331,43 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
         return true;
     }
 
-    private Material.Baked exposedMaterial(Square square, Direction.Axis axis, float x, float z) {
-        if (!square.ringsCross(axis, x, z)) {
+    private Material.Baked exposedMaterial(Square square, Direction face, float x, float z, SurfaceHeight surface) {
+        if (!square.ringsCross(face.getAxis(), x, z)) {
             return strippedSide;
         }
-        return square.inCenter(x, z) ? strippedCut : cut;
+        return square.inCenter(x, z) || bordersInsideCorner(face, x, z, surface) ? strippedCut : cut;
+    }
+
+    /** Checks whether the face segment meets a half-block vertex backed by three raised quadrants. */
+    private static boolean bordersInsideCorner(Direction face, float x, float z, SurfaceHeight surface) {
+        boolean alongZ = face.getAxis() == Direction.Axis.X;
+        float tangent = alongZ ? z : x;
+        float start = (float) Math.floor(tangent * 2F) * 0.5F;
+        float normal = alongZ ? x : z;
+        float outward = face.getAxisDirection().getStep() * QUARTER_CENTER;
+        SurfaceHeight atWall = alongZ ? surface : (n, t) -> surface.at(t, n);
+        return insideCorner(atWall, normal, outward, start, QUARTER_CENTER)
+                || insideCorner(atWall, normal, outward, start + 0.5F, -QUARTER_CENTER);
+    }
+
+    private static boolean insideCorner(SurfaceHeight surface, float normal, float outward, float tangent, float toward) {
+        return surface.at(normal + outward, tangent + toward) == 0.5D
+                && surface.at(normal - outward, tangent + toward) == 1D
+                && surface.at(normal - outward, tangent - toward) == 1D
+                && surface.at(normal + outward, tangent - toward) == 1D;
+    }
+
+    @FunctionalInterface
+    private interface SurfaceHeight {
+        double at(float x, float z);
+    }
+
+    private double woodSurfaceHeight(BlockAndTintGetter level, BlockPos pos, float x, float z) {
+        int blockX = (int) Math.floor(x);
+        int blockZ = (int) Math.floor(z);
+        BlockPos at = pos.offset(blockX, 0, blockZ);
+        BlockState state = level.getBlockState(at);
+        return connects(state) ? state.getShape(level, at).max(Direction.Axis.Y, z - blockZ, x - blockX) : 0D;
     }
 
     /** Buffers the replacement fragments until the original quad emitter finishes applying transforms. */
