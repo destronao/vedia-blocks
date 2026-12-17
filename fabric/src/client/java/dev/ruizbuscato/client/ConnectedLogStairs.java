@@ -43,23 +43,26 @@ import java.util.function.Predicate;
  */
 final class ConnectedLogStairs extends WrapperBlockStateModel {
     private static final float EPSILON = MutableQuadView.CULL_FACE_EPSILON;
+    private static final float CENTER_HALF_WIDTH = 0.5F;
 
     private final Block log;
     private final Block stair;
     private final Block slab;
     private final Identifier side;
     private final Material.Baked cut;
+    private final Material.Baked strippedCut;
     private final Material.Baked strippedSide;
     private final SpriteFinder sprites;
 
     private ConnectedLogStairs(BlockStateModel model, WoodVariant wood, Material.Baked cut,
-                               Material.Baked strippedSide, SpriteFinder sprites) {
+                               Material.Baked strippedCut, Material.Baked strippedSide, SpriteFinder sprites) {
         super(model);
         this.log = wood.source();
         this.stair = VediaBlocks.stairsFor(wood);
         this.slab = VediaBlocks.slabFor(wood);
         this.side = Identifier.parse(wood.sideTexture());
         this.cut = cut;
+        this.strippedCut = strippedCut;
         this.strippedSide = strippedSide;
         this.sprites = sprites;
     }
@@ -96,11 +99,13 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
                         }
 
                         WoodVariant stripped = wood.strippedVariant();
-                        String side = (stripped != null ? stripped : wood).sideTexture();
+                        WoodVariant interior = stripped != null ? stripped : wood;
                         var materials = bake.baker().materials();
-                        Material.Baked strippedSide = materials.get(new Material(Identifier.parse(side)), wood::stairsId);
+                        Material.Baked strippedSide = materials.get(new Material(Identifier.parse(interior.sideTexture())), wood::stairsId);
+                        Material.Baked strippedCut = materials.get(new Material(Identifier.parse(interior.cutSideTexture())), wood::stairsId);
                         Material.Baked cut = materials.get(new Material(Identifier.parse(wood.cutSideTexture())), wood::stairsId);
-                        return new ConnectedLogStairs(model, wood, cut, strippedSide, materials.spriteFinder(QuadAtlas.BLOCK));
+                        return new ConnectedLogStairs(model, wood, cut, strippedCut, strippedSide,
+                                materials.spriteFinder(QuadAtlas.BLOCK));
                     });
                 });
     }
@@ -237,13 +242,14 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
         }
 
         /**
-         * Splits a wall at the square-ring diagonals and at the neighboring tread's half-block boundary.
+         * Splits a wall at the ring diagonals, the center of the group and the neighboring tread boundary.
          */
         float[] boundaries(Direction.Axis axis, float normal, float min, float max) {
             float normalCenter = axis == Direction.Axis.X ? centerX : centerZ;
             float tangentCenter = axis == Direction.Axis.X ? centerZ : centerX;
             float distance = Math.abs(normal - normalCenter);
-            float[] positions = {min, max, 0.5F, tangentCenter - distance, tangentCenter + distance};
+            float[] positions = {min, max, 0.5F, tangentCenter - distance, tangentCenter + distance,
+                    tangentCenter - CENTER_HALF_WIDTH, tangentCenter + CENTER_HALF_WIDTH};
             Arrays.sort(positions);
             float[] result = new float[positions.length];
             int count = 0;
@@ -253,6 +259,11 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
                 }
             }
             return Arrays.copyOf(result, count);
+        }
+
+        boolean inCenter(float x, float z) {
+            return Math.abs(x - centerX) <= CENTER_HALF_WIDTH + EPSILON
+                    && Math.abs(z - centerZ) <= CENTER_HALF_WIDTH + EPSILON;
         }
     }
 
@@ -298,8 +309,8 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
             float tangent = (left + right) * 0.5F;
             float x = alongZ ? normal : tangent;
             float z = alongZ ? tangent : normal;
-            Material.Baked material = cutFace || bordersLowTread(level, pos, face, x, z)
-                    ? (square.ringsCross(axis, x, z) ? cut : strippedSide) : null;
+            boolean exposed = cutFace || bordersLowTread(level, pos, face, x, z);
+            Material.Baked material = exposed ? exposedMaterial(square, axis, x, z) : null;
             if (i > 0 && material != previous) {
                 fragments.add(quad, original, previous, alongZ, min, start, left);
                 start = left;
@@ -316,6 +327,13 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
             replaceSprite(quad, original, previous);
         }
         return true;
+    }
+
+    private Material.Baked exposedMaterial(Square square, Direction.Axis axis, float x, float z) {
+        if (!square.ringsCross(axis, x, z)) {
+            return strippedSide;
+        }
+        return square.inCenter(x, z) ? strippedCut : cut;
     }
 
     /** Buffers the replacement fragments until the original quad emitter finishes applying transforms. */
