@@ -5,6 +5,8 @@ import dev.ruizbuscato.WoodVariant;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableMesh;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
@@ -26,6 +28,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -129,19 +133,48 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
     @Override
     public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state,
                           RandomSource random, Predicate<@Nullable Direction> cullTest) {
-        Square square = level == null || pos == null ? null
-                : findSquare((x, z) -> connects(level.getBlockState(pos.offset(x, 0, z))));
-        if (square == null) {
+        if (level == null || pos == null) {
+            super.emitQuads(emitter, level, pos, state, random, cullTest);
+            return;
+        }
+        Square square = findSquareAt(level, pos);
+        Map<Direction, Square> edgeSquares = square == null ? findAdjacentSquares(level, pos) : Map.of();
+        if (square == null && edgeSquares.isEmpty()) {
             super.emitQuads(emitter, level, pos, state, random, cullTest);
             return;
         }
 
-        emitter.pushTransform(quad -> replaceVerticalFace(quad, level, pos, square));
+        FragmentBuffer fragments = new FragmentBuffer();
+        emitter.pushTransform(quad -> replaceVerticalFace(quad, level, pos,
+                square == null ? edgeSquares.get(quad.lightFace()) : square, fragments));
         try {
             super.emitQuads(emitter, level, pos, state, random, cullTest);
         } finally {
             emitter.popTransform();
         }
+        fragments.emitTo(emitter);
+    }
+
+    private @Nullable Square findSquareAt(BlockAndTintGetter level, BlockPos pos) {
+        return findSquare((x, z) -> connects(level.getBlockState(pos.offset(x, 0, z))));
+    }
+
+    /** Resolves a wall just outside the square using the square of the lower tread against it. */
+    private Map<Direction, Square> findAdjacentSquares(BlockAndTintGetter level, BlockPos pos) {
+        Map<Direction, Square> squares = new EnumMap<>(Direction.class);
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            BlockPos neighborPos = pos.relative(direction);
+            BlockState neighbor = level.getBlockState(neighborPos);
+            if (!neighbor.is(stair) && !neighbor.is(slab)) {
+                continue;
+            }
+            Square square = findSquareAt(level, neighborPos);
+            if (square != null) {
+                squares.put(direction, new Square(square.centerX() + direction.getStepX(),
+                        square.centerZ() + direction.getStepZ()));
+            }
+        }
+        return squares;
     }
 
     private boolean connects(BlockState neighbor) {
@@ -202,32 +235,133 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
             return axis == Direction.Axis.X ? fromCenterZ > fromCenterX + EPSILON
                     : fromCenterX > fromCenterZ + EPSILON;
         }
+
+        /**
+         * Splits a wall at the square-ring diagonals and at the neighboring tread's half-block boundary.
+         */
+        float[] boundaries(Direction.Axis axis, float normal, float min, float max) {
+            float normalCenter = axis == Direction.Axis.X ? centerX : centerZ;
+            float tangentCenter = axis == Direction.Axis.X ? centerZ : centerX;
+            float distance = Math.abs(normal - normalCenter);
+            float[] positions = {min, max, 0.5F, tangentCenter - distance, tangentCenter + distance};
+            Arrays.sort(positions);
+            float[] result = new float[positions.length];
+            int count = 0;
+            for (float position : positions) {
+                if (position >= min && position <= max && (count == 0 || position - result[count - 1] > EPSILON)) {
+                    result[count++] = position;
+                }
+            }
+            return Arrays.copyOf(result, count);
+        }
     }
 
-    private boolean replaceVerticalFace(MutableQuadView quad, BlockAndTintGetter level, BlockPos pos, Square square) {
+    private boolean replaceVerticalFace(MutableQuadView quad, BlockAndTintGetter level, BlockPos pos,
+                                        @Nullable Square square, FragmentBuffer fragments) {
         Direction face = quad.lightFace();
-        if (quad.atlas() != QuadAtlas.BLOCK || !face.getAxis().isHorizontal()) {
+        Direction.Axis axis = face.getAxis();
+        if (square == null || quad.atlas() != QuadAtlas.BLOCK || !axis.isHorizontal()) {
             return true;
         }
 
-        float x = (quad.x(0) + quad.x(2)) * 0.5F;
         float y = (quad.y(0) + quad.y(2)) * 0.5F;
-        float z = (quad.z(0) + quad.z(2)) * 0.5F;
         if (y < 0.5F - EPSILON) {
             return true;
         }
 
         TextureAtlasSprite original = sprites.find(quad);
         boolean cutFace = original == cut.sprite();
-        if (!cutFace && (!original.contents().name().equals(side) || !bordersLowTread(level, pos, face, x, z))) {
+        if (!cutFace && !original.contents().name().equals(side)) {
             return true;
         }
 
-        Material.Baked replacement = square.ringsCross(face.getAxis(), x, z) ? cut : strippedSide;
-        if (original != replacement.sprite()) {
-            replaceSprite(quad, original, replacement);
+        boolean alongZ = axis == Direction.Axis.X;
+        float normal = alongZ ? quad.x(0) : quad.z(0);
+        float first = alongZ ? quad.z(0) : quad.x(0);
+        float third = alongZ ? quad.z(2) : quad.x(2);
+        float min = Math.min(first, third);
+        float max = Math.max(first, third);
+        if (max - min <= EPSILON) {
+            return true;
+        }
+
+        float[] boundaries = square.boundaries(axis, normal, min, max);
+        Material.Baked previous = null;
+        float start = min;
+        boolean split = false;
+        for (int i = 0; i + 1 < boundaries.length; i++) {
+            float left = boundaries[i];
+            float right = boundaries[i + 1];
+            if (right - left <= EPSILON) {
+                continue;
+            }
+            float tangent = (left + right) * 0.5F;
+            float x = alongZ ? normal : tangent;
+            float z = alongZ ? tangent : normal;
+            Material.Baked material = cutFace || bordersLowTread(level, pos, face, x, z)
+                    ? (square.ringsCross(axis, x, z) ? cut : strippedSide) : null;
+            if (i > 0 && material != previous) {
+                fragments.add(quad, original, previous, alongZ, min, start, left);
+                start = left;
+                split = true;
+            }
+            previous = material;
+        }
+
+        if (split) {
+            fragments.add(quad, original, previous, alongZ, min, start, max);
+            return false;
+        }
+        if (previous != null && original != previous.sprite()) {
+            replaceSprite(quad, original, previous);
         }
         return true;
+    }
+
+    /** Buffers the replacement fragments until the original quad emitter finishes applying transforms. */
+    private static final class FragmentBuffer {
+        private @Nullable MutableMesh mesh;
+
+        void add(MutableQuadView original, TextureAtlasSprite sprite, Material.@Nullable Baked material,
+                 boolean alongZ, float min, float start, float end) {
+            if (mesh == null) {
+                mesh = Renderer.get().mutableMesh();
+            }
+            QuadEmitter fragment = mesh.emitter().copyFrom(original);
+            cropFragment(original, fragment, alongZ, min, start, end);
+            if (material != null && sprite != material.sprite()) {
+                replaceSprite(fragment, sprite, material);
+            }
+            fragment.emit();
+        }
+
+        void emitTo(QuadEmitter emitter) {
+            if (mesh != null) {
+                mesh.outputTo(emitter);
+            }
+        }
+    }
+
+    /** Crops a vertical rectangle along its horizontal tangent and interpolates its original UVs. */
+    private static void cropFragment(MutableQuadView original, MutableQuadView fragment, boolean alongZ,
+                                     float min, float start, float end) {
+        for (int vertex = 0; vertex < 4; vertex++) {
+            float tangent = alongZ ? original.z(vertex) : original.x(vertex);
+            float target = Math.abs(tangent - min) <= EPSILON ? start : end;
+            for (int other = 0; other < 4; other++) {
+                float across = alongZ ? original.z(other) : original.x(other);
+                if (Math.abs(original.y(vertex) - original.y(other)) > EPSILON || Math.abs(across - tangent) <= EPSILON) {
+                    continue;
+                }
+                float fraction = (target - tangent) / (across - tangent);
+                float u = original.u(vertex) + (original.u(other) - original.u(vertex)) * fraction;
+                float v = original.v(vertex) + (original.v(other) - original.v(vertex)) * fraction;
+                fragment.uv(vertex, u, v);
+                break;
+            }
+            fragment.pos(vertex, alongZ ? original.x(vertex) : target, original.y(vertex),
+                    alongZ ? target : original.z(vertex));
+        }
     }
 
     /** Only an outside wall with a matching half-height tread against it is exposed cut wood. */
