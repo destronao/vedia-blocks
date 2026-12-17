@@ -34,21 +34,22 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 
-
 /**
- * Uses the log's side sprite for stair risers in square groups with connected end grain.
+ * Uses stripped side grain for the upper tread and riser of stairs in connected log groups.
  */
 final class ConnectedLogStairs extends WrapperBlockStateModel {
     private final Block log;
+    private final Block slab;
     private final Identifier cut;
-    private final Material.Baked side;
+    private final Material.Baked strippedSide;
     private final SpriteFinder sprites;
 
-    private ConnectedLogStairs(BlockStateModel model, Block log, Identifier cut, SpriteFinder sprites) {
+    private ConnectedLogStairs(BlockStateModel model, WoodVariant wood, Material.Baked strippedSide, SpriteFinder sprites) {
         super(model);
-        this.log = log;
-        this.cut = cut;
-        this.side = model.particleMaterial();
+        this.log = wood.source();
+        this.slab = VediaBlocks.slabFor(wood);
+        this.cut = Identifier.parse(wood.cutSideTexture());
+        this.strippedSide = strippedSide;
         this.sprites = sprites;
     }
 
@@ -75,8 +76,15 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
                     }
                     context.modifyBlockModelAfterBake().register(ModelModifier.WRAP_LAST_PHASE, (model, bake) -> {
                         WoodVariant wood = stairs.get(bake.state().getBlock());
-                        return wood == null ? model : new ConnectedLogStairs(model, wood.source(),
-                                Identifier.parse(wood.cutSideTexture()), bake.baker().materials().spriteFinder(QuadAtlas.BLOCK));
+                        if (wood == null) {
+                            return model;
+                        }
+
+                        WoodVariant stripped = wood.strippedVariant();
+                        String side = (stripped != null ? stripped : wood).sideTexture();
+                        var materials = bake.baker().materials();
+                        Material.Baked strippedSide = materials.get(new Material(Identifier.parse(side)), wood::stairsId);
+                        return new ConnectedLogStairs(model, wood, strippedSide, materials.spriteFinder(QuadAtlas.BLOCK));
                     });
                 });
     }
@@ -111,7 +119,7 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
                           RandomSource random, Predicate<@Nullable Direction> cullTest) {
         if (level != null && pos != null && state != null
                 && hasSquare((x, z) -> connects(level.getBlockState(pos.offset(x, 0, z)), state.getBlock()))) {
-            emitter.pushTransform(this::replaceCut);
+            emitter.pushTransform(this::replaceUpperTreadAndRiser);
             try {
                 super.emitQuads(emitter, level, pos, state, random, cullTest);
             } finally {
@@ -123,7 +131,8 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
     }
 
     private boolean connects(BlockState neighbor, Block stair) {
-        return neighbor.is(stair) || (neighbor.is(log) && neighbor.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y);
+        return neighbor.is(stair) || neighbor.is(slab)
+                || (neighbor.is(log) && neighbor.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y);
     }
 
     /**
@@ -148,22 +157,34 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
         boolean test(int x, int z);
     }
 
-    private boolean replaceCut(MutableQuadView quad) {
+    private boolean replaceUpperTreadAndRiser(MutableQuadView quad) {
         if (quad.atlas() != QuadAtlas.BLOCK) {
             return true;
         }
         TextureAtlasSprite original = sprites.find(quad);
-        if (!original.contents().name().equals(cut)) {
+        if (!original.contents().name().equals(cut) && !isUpperTread(quad)) {
             return true;
         }
 
-        TextureAtlasSprite replacement = side.sprite();
+        TextureAtlasSprite replacement = strippedSide.sprite();
         for (int i = 0; i < 4; i++) {
             float u = (quad.u(i) - original.getU0()) / (original.getU1() - original.getU0());
             float v = (quad.v(i) - original.getV0()) / (original.getV1() - original.getV0());
             quad.uv(i, replacement.getU(u), replacement.getV(v));
         }
-        quad.postMaterialBake(side);
+        quad.postMaterialBake(strippedSide);
+        return true;
+    }
+
+    private static boolean isUpperTread(MutableQuadView quad) {
+        if (quad.lightFace() != Direction.UP) {
+            return false;
+        }
+        for (int vertex = 0; vertex < 4; vertex++) {
+            if (quad.y(vertex) < 1.0F - MutableQuadView.CULL_FACE_EPSILON) {
+                return false;
+            }
+        }
         return true;
     }
 }
