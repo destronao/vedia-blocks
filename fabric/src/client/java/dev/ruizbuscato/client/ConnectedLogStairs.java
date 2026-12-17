@@ -35,20 +35,27 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 
 /**
- * Uses stripped side grain for the upper tread and riser of stairs in connected log groups.
+ * Selects the texture of exposed vertical faces in connected log groups.
  */
 final class ConnectedLogStairs extends WrapperBlockStateModel {
+    private static final float EPSILON = MutableQuadView.CULL_FACE_EPSILON;
+
     private final Block log;
+    private final Block stair;
     private final Block slab;
-    private final Identifier cut;
+    private final Identifier side;
+    private final Material.Baked cut;
     private final Material.Baked strippedSide;
     private final SpriteFinder sprites;
 
-    private ConnectedLogStairs(BlockStateModel model, WoodVariant wood, Material.Baked strippedSide, SpriteFinder sprites) {
+    private ConnectedLogStairs(BlockStateModel model, WoodVariant wood, Material.Baked cut,
+                               Material.Baked strippedSide, SpriteFinder sprites) {
         super(model);
         this.log = wood.source();
+        this.stair = VediaBlocks.stairsFor(wood);
         this.slab = VediaBlocks.slabFor(wood);
-        this.cut = Identifier.parse(wood.cutSideTexture());
+        this.side = Identifier.parse(wood.sideTexture());
+        this.cut = cut;
         this.strippedSide = strippedSide;
         this.sprites = sprites;
     }
@@ -64,19 +71,23 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
         PreparableModelLoadingPlugin.register(
                 (state, executor) -> CompletableFuture.supplyAsync(() -> connectedEnds(state.resourceManager()), executor),
                 (ends, context) -> {
-                    Map<Block, WoodVariant> stairs = new HashMap<>();
+                    Map<Block, WoodVariant> shapes = new HashMap<>();
                     for (WoodVariant wood : WoodVariant.ALL) {
                         Identifier end = Identifier.parse(wood.endTexture());
                         if (wood.cutSideTexture().startsWith(WoodVariant.NAMESPACE + ":") && ends.contains(end)) {
-                            stairs.put(VediaBlocks.stairsFor(wood), wood);
+                            shapes.put(wood.source(), wood);
+                            shapes.put(VediaBlocks.stairsFor(wood), wood);
+                            shapes.put(VediaBlocks.slabFor(wood), wood);
                         }
                     }
-                    if (stairs.isEmpty()) {
+                    if (shapes.isEmpty()) {
                         return;
                     }
                     context.modifyBlockModelAfterBake().register(ModelModifier.WRAP_LAST_PHASE, (model, bake) -> {
-                        WoodVariant wood = stairs.get(bake.state().getBlock());
-                        if (wood == null) {
+                        BlockState state = bake.state();
+                        WoodVariant wood = shapes.get(state.getBlock());
+                        if (wood == null || (state.is(wood.source())
+                                && state.getValue(BlockStateProperties.AXIS) != Direction.Axis.Y)) {
                             return model;
                         }
 
@@ -84,7 +95,8 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
                         String side = (stripped != null ? stripped : wood).sideTexture();
                         var materials = bake.baker().materials();
                         Material.Baked strippedSide = materials.get(new Material(Identifier.parse(side)), wood::stairsId);
-                        return new ConnectedLogStairs(model, wood, strippedSide, materials.spriteFinder(QuadAtlas.BLOCK));
+                        Material.Baked cut = materials.get(new Material(Identifier.parse(wood.cutSideTexture())), wood::stairsId);
+                        return new ConnectedLogStairs(model, wood, cut, strippedSide, materials.spriteFinder(QuadAtlas.BLOCK));
                     });
                 });
     }
@@ -117,39 +129,64 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
     @Override
     public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state,
                           RandomSource random, Predicate<@Nullable Direction> cullTest) {
-        if (level != null && pos != null && state != null
-                && hasSquare((x, z) -> connects(level.getBlockState(pos.offset(x, 0, z)), state.getBlock()))) {
-            emitter.pushTransform(this::replaceUpperTreadAndRiser);
-            try {
-                super.emitQuads(emitter, level, pos, state, random, cullTest);
-            } finally {
-                emitter.popTransform();
-            }
-        } else {
+        Square square = level == null || pos == null ? null
+                : findSquare((x, z) -> connects(level.getBlockState(pos.offset(x, 0, z))));
+        if (square == null) {
             super.emitQuads(emitter, level, pos, state, random, cullTest);
+            return;
+        }
+
+        emitter.pushTransform(quad -> replaceVerticalFace(quad, level, pos, square));
+        try {
+            super.emitQuads(emitter, level, pos, state, random, cullTest);
+        } finally {
+            emitter.popTransform();
         }
     }
 
-    private boolean connects(BlockState neighbor, Block stair) {
+    private boolean connects(BlockState neighbor) {
         return neighbor.is(stair) || neighbor.is(slab)
                 || (neighbor.is(log) && neighbor.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y);
     }
 
-    /**
-     * A 3 by 3 square also contains a complete 2 by 2 square at every member's position.
-     */
-    private static boolean hasSquare(NeighborCheck member) {
-        for (int x = -1; x <= 1; x += 2) {
-            if (!member.test(x, 0)) {
-                continue;
-            }
-            for (int z = -1; z <= 1; z += 2) {
-                if (member.test(0, z) && member.test(x, z)) {
-                    return true;
+    /** Finds the largest nearby end-grain square, including a 3 by 3 square with a hollow center. */
+    private static @Nullable Square findSquare(NeighborCheck member) {
+        boolean west = member.test(-1, 0);
+        boolean east = member.test(1, 0);
+        boolean north = member.test(0, -1);
+        boolean south = member.test(0, 1);
+        if ((west ? 1 : 0) + (east ? 1 : 0) + (north ? 1 : 0) + (south ? 1 : 0) < 2) {
+            return null;
+        }
+
+        for (int x = -2; x <= 0; x++) {
+            for (int z = -2; z <= 0; z++) {
+                if (hasPerimeter(member, x, z)) {
+                    return new Square(x + 1.5F, z + 1.5F);
                 }
             }
         }
-        return false;
+
+        for (int x = -1; x <= 1; x += 2) {
+            if (x < 0 ? !west : !east) {
+                continue;
+            }
+            for (int z = -1; z <= 1; z += 2) {
+                if ((z < 0 ? north : south) && member.test(x, z)) {
+                    return new Square(x < 0 ? 0F : 1F, z < 0 ? 0F : 1F);
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean hasPerimeter(NeighborCheck member, int minX, int minZ) {
+        for (int x = 0; x < 3; x++) {
+            if (!member.test(minX + x, minZ) || !member.test(minX + x, minZ + 2)) {
+                return false;
+            }
+        }
+        return member.test(minX, minZ + 1) && member.test(minX + 2, minZ + 1);
     }
 
     @FunctionalInterface
@@ -157,34 +194,68 @@ final class ConnectedLogStairs extends WrapperBlockStateModel {
         boolean test(int x, int z);
     }
 
-    private boolean replaceUpperTreadAndRiser(MutableQuadView quad) {
-        if (quad.atlas() != QuadAtlas.BLOCK) {
-            return true;
+    /** Models the nested square growth rings in the horizontal plane of the group. */
+    private record Square(float centerX, float centerZ) {
+        boolean ringsCross(Direction.Axis axis, float x, float z) {
+            float fromCenterX = Math.abs(x - centerX);
+            float fromCenterZ = Math.abs(z - centerZ);
+            return axis == Direction.Axis.X ? fromCenterZ > fromCenterX + EPSILON
+                    : fromCenterX > fromCenterZ + EPSILON;
         }
-        TextureAtlasSprite original = sprites.find(quad);
-        if (!original.contents().name().equals(cut) && !isUpperTread(quad)) {
+    }
+
+    private boolean replaceVerticalFace(MutableQuadView quad, BlockAndTintGetter level, BlockPos pos, Square square) {
+        Direction face = quad.lightFace();
+        if (quad.atlas() != QuadAtlas.BLOCK || !face.getAxis().isHorizontal()) {
             return true;
         }
 
-        TextureAtlasSprite replacement = strippedSide.sprite();
+        float x = (quad.x(0) + quad.x(2)) * 0.5F;
+        float y = (quad.y(0) + quad.y(2)) * 0.5F;
+        float z = (quad.z(0) + quad.z(2)) * 0.5F;
+        if (y < 0.5F - EPSILON) {
+            return true;
+        }
+
+        TextureAtlasSprite original = sprites.find(quad);
+        boolean cutFace = original == cut.sprite();
+        if (!cutFace && (!original.contents().name().equals(side) || !bordersLowTread(level, pos, face, x, z))) {
+            return true;
+        }
+
+        Material.Baked replacement = square.ringsCross(face.getAxis(), x, z) ? cut : strippedSide;
+        if (original != replacement.sprite()) {
+            replaceSprite(quad, original, replacement);
+        }
+        return true;
+    }
+
+    /** Only an outside wall with a matching half-height tread against it is exposed cut wood. */
+    private boolean bordersLowTread(BlockAndTintGetter level, BlockPos pos, Direction face, float x, float z) {
+        float coordinate = face.getAxis() == Direction.Axis.X ? x : z;
+        float boundary = face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1F : 0F;
+        if (Math.abs(coordinate - boundary) > EPSILON) {
+            return false;
+        }
+        BlockPos neighborPos = pos.relative(face);
+        BlockState neighbor = level.getBlockState(neighborPos);
+        if (!neighbor.is(stair) && !neighbor.is(slab)) {
+            return false;
+        }
+
+        var shape = neighbor.getShape(level, neighborPos);
+        double nearX = x - face.getStepX() * (1D - EPSILON);
+        double nearZ = z - face.getStepZ() * (1D - EPSILON);
+        return shape.max(Direction.Axis.Y, nearZ, nearX) == 0.5D;
+    }
+
+    private static void replaceSprite(MutableQuadView quad, TextureAtlasSprite original, Material.Baked material) {
+        TextureAtlasSprite replacement = material.sprite();
         for (int i = 0; i < 4; i++) {
             float u = (quad.u(i) - original.getU0()) / (original.getU1() - original.getU0());
             float v = (quad.v(i) - original.getV0()) / (original.getV1() - original.getV0());
             quad.uv(i, replacement.getU(u), replacement.getV(v));
         }
-        quad.postMaterialBake(strippedSide);
-        return true;
-    }
-
-    private static boolean isUpperTread(MutableQuadView quad) {
-        if (quad.lightFace() != Direction.UP) {
-            return false;
-        }
-        for (int vertex = 0; vertex < 4; vertex++) {
-            if (quad.y(vertex) < 1.0F - MutableQuadView.CULL_FACE_EPSILON) {
-                return false;
-            }
-        }
-        return true;
+        quad.postMaterialBake(material);
     }
 }
