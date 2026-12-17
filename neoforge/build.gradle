@@ -18,16 +18,30 @@ def syncSharedJava = tasks.register('syncSharedJava', Sync) {
     into(layout.buildDirectory.dir('generated/sources/sharedJava/main'))
 }
 
-sourceSets.main.java.srcDir(syncSharedJava)
-tasks.named('processResources') {
-    // Fabric owns the shared resource roots in the IDE. Copy them into NeoForge's output.
+// Give NeoForge its own resource roots in the IDE alongside the copied mixin classes.
+def syncSharedResources = tasks.register('syncSharedResources', Sync) {
     from(rootProject.file('common/src/main/resources'))
+    from(rootProject.file('common/src/client/resources'))
+    into(layout.buildDirectory.dir('generated/resources/shared/main'))
+}
+
+sourceSets.main.java.srcDir(syncSharedJava)
+sourceSets.main.resources.srcDir(syncSharedResources)
+
+tasks.named('processResources') {
     from(rootProject.file('fabric/src/main/generated'))
     exclude('.cache/**')
+
+    def modVersion = project.version
+    inputs.property("version", modVersion)
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand version: modVersion
+    }
 }
 
 neoForge {
     ideSyncTask syncSharedJava
+    ideSyncTask syncSharedResources
     version = '26.3.0.119'
 
     runs {

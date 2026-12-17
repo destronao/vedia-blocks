@@ -8,6 +8,9 @@ import net.minecraft.client.color.block.BlockTintSources;
 
 import java.util.List;
 
+/**
+ * Fabric client entry point for registering tints on grass shapes.
+ */
 public class VediaBlocksClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {

@@ -1335,6 +1335,266 @@
                   }
                 }
               }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:spruce_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_spruce_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:oak_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_oak_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:birch_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_birch_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:jungle_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_jungle_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:acacia_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_acacia_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:dark_oak_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_dark_oak_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:mangrove_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_mangrove_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:cherry_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_cherry_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:pale_oak_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_pale_oak_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:poplar_wood_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_poplar_wood_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:crimson_hyphae_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_crimson_hyphae_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:warped_hyphae_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_warped_hyphae_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "vedia-blocks:bamboo_block_wall"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "vedia-blocks:stripped_bamboo_block_wall",
+                  "properties": {
+                    "east": "none",
+                    "north": "none",
+                    "south": "none",
+                    "up": "true",
+                    "waterlogged": "false",
+                    "west": "none"
+                  }
+                }
+              }
             }
           ]
         },

@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
@@ -25,6 +26,10 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
+/**
+ * Fabric entry point. Registers blocks and items, sets up fire behavior and tool transforms,
+ * and gives the data generator access to the registered catalog.
+ */
 public class VediaBlocks implements ModInitializer {
 	public static final String MOD_ID = WoodVariant.NAMESPACE;
 
@@ -32,10 +37,14 @@ public class VediaBlocks implements ModInitializer {
 	private static final Map<WoodVariant, Block> WOOD_SLABS = new LinkedHashMap<>();
 	private static final Map<WoodVariant, Block> WOOD_FENCES = new LinkedHashMap<>();
 	private static final Map<WoodVariant, Block> WOOD_FENCE_GATES = new LinkedHashMap<>();
+	private static final Map<WoodVariant, Block> WOOD_WALLS = new LinkedHashMap<>();
 	private static final Map<BlockVariant, Block> MATERIAL_STAIRS = new LinkedHashMap<>();
 	private static final Map<BlockVariant, Block> MATERIAL_SLABS = new LinkedHashMap<>();
 	private static final Map<Block, Block> GRANULAR_LAYERS = new LinkedHashMap<>();
 
+	/**
+	 * Registers shapes, copies fire values from the original materials, and enables tool interactions.
+	 */
 	@Override
 	public void onInitialize() {
 		for (WoodVariant wood : WoodVariant.ALL) {
@@ -46,6 +55,7 @@ public class VediaBlocks implements ModInitializer {
 					ShapeItemProperties.wood(new Item.Properties(), wood, true)));
 			if (wood.hasFence()) {
 				WOOD_FENCES.put(wood, registerBlock(wood.fenceId(), wood.newProperties(), FenceBlock::new));
+				WOOD_WALLS.put(wood, registerBlock(wood.wallId(), wood.newShapeProperties(), WallBlock::new));
 				WOOD_FENCE_GATES.put(wood, registerBlock(wood.fenceGateId(), wood.newProperties(),
 						properties -> new FenceGateBlock(WoodType.OAK, properties)));
 			}
@@ -90,6 +100,7 @@ public class VediaBlocks implements ModInitializer {
 					WOOD_SLABS.values().forEach(slab -> tab.accept(slab.asItem()));
 					WOOD_FENCES.values().forEach(fence -> tab.accept(fence.asItem()));
 					WOOD_FENCE_GATES.values().forEach(gate -> tab.accept(gate.asItem()));
+					WOOD_WALLS.values().forEach(wall -> tab.accept(wall.asItem()));
 					MATERIAL_STAIRS.values().forEach(stairs -> tab.accept(stairs.asItem()));
 					MATERIAL_SLABS.values().forEach(slab -> tab.accept(slab.asItem()));
 					GRANULAR_LAYERS.values().forEach(layer -> tab.accept(layer.asItem()));
@@ -104,10 +115,23 @@ public class VediaBlocks implements ModInitializer {
 		return WOOD_SLABS.get(wood);
 	}
 
+	/**
+	 * Returns the registered wall for this variant, or {@code null} if it has no wall.
+	 */
+	public static Block wallFor(WoodVariant wood) {
+		return WOOD_WALLS.get(wood);
+	}
+
+	/**
+	 * Returns the registered fence for this variant, or {@code null} if it has no fence.
+	 */
 	public static Block fenceFor(WoodVariant wood) {
 		return WOOD_FENCES.get(wood);
 	}
 
+	/**
+	 * Returns the registered fence gate for this variant, or {@code null} if it has no fence gate.
+	 */
 	public static Block fenceGateFor(WoodVariant wood) {
 		return WOOD_FENCE_GATES.get(wood);
 	}
@@ -120,6 +144,9 @@ public class VediaBlocks implements ModInitializer {
 		return MATERIAL_SLABS.get(variant);
 	}
 
+	/**
+	 * Passes each shape and its original block to the consumer for flammability lookup.
+	 */
 	public static void forEachFireMaterial(BiConsumer<Block, Block> consumer) {
 		for (WoodVariant wood : WoodVariant.ALL) {
 			consumer.accept(stairsFor(wood), wood.source());
@@ -127,6 +154,7 @@ public class VediaBlocks implements ModInitializer {
 			if (wood.hasFence()) {
 				consumer.accept(fenceFor(wood), wood.source());
 				consumer.accept(fenceGateFor(wood), wood.source());
+				consumer.accept(wallFor(wood), wood.source());
 			}
 		}
 		for (BlockVariant variant : BlockVariant.ALL) {

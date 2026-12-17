@@ -8,11 +8,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+/**
+ * Moves crying obsidian droplets to the exposed surface of a slab or stair.
+ */
 final class CryingObsidianParticles {
     private static final double SURFACE_GAP = 0.1;
 
     private CryingObsidianParticles() {}
 
+    /**
+     * Traces inward from outside the cell to find an exposed face where a droplet can spawn.
+     */
     static void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (random.nextInt(5) != 0) {
             return;
@@ -29,7 +35,6 @@ final class CryingObsidianParticles {
                 direction.getStepZ() == 0 ? random.nextDouble() : 0.5);
         Vec3 normal = new Vec3(direction.getStepX(), direction.getStepY(), direction.getStepZ());
         Vec3 ray = normal.scale(0.5 + SURFACE_GAP);
-        // Trace inward to find the exposed surface even when it lies inside the cell.
         var face = state.getShape(level, pos).clip(sample.add(ray), sample.subtract(ray), pos);
         if (face == null) {
             return;

@@ -20,6 +20,10 @@ import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.SnowyBlock;
 import net.minecraft.world.level.block.StairBlock;
 
+/**
+ * Generates quadrant-based models for terrain, farmland, snowy grass, and glass.
+ * Upside-down stair geometry is rotated before textures are assigned.
+ */
 final class SurfaceBlockModels {
     private static final int ALL_QUARTERS = 0b1111;
     private static final int STRAIGHT_STEP = 0b1010;
@@ -42,6 +46,9 @@ final class SurfaceBlockModels {
         }
     }
 
+    /**
+     * Selects straight, inner, and outer models based on the stair half and orientation.
+     */
     private static void generateStairs(BlockModelGenerators models, BlockVariant variant) {
         Block stairs = VediaBlocks.stairsFor(variant);
         Identifier straight = upload(models, stairs, "", variant, ALL_QUARTERS, STRAIGHT_STEP, "stairs");
@@ -50,14 +57,17 @@ final class SurfaceBlockModels {
         BlockModelDefinitionGenerator states = BlockModelGenerators.createStairs(stairs,
                 BlockModelGenerators.plainVariant(inner), BlockModelGenerators.plainVariant(straight),
                 BlockModelGenerators.plainVariant(outer));
-        if (variant.hasRecessedTop()) {
+        if (variant.surfaceLayer() || variant.hasRecessedTop()) {
             states = ((MultiVariantGenerator) states).with(model -> model.modelState().x() == Quadrant.R180
-                    ? model.withModel(model.modelLocation().withSuffix("_inverted")) : model);
+                    ? model.withModel(model.modelLocation().withSuffix("_inverted")).withXRot(Quadrant.R0) : model);
         }
         models.blockStateOutput.accept(withSurfaceState(states, variant));
         registerItem(models, stairs, straight, variant);
     }
 
+    /**
+     * Adds a model suffix for snowy terrain or fully hydrated farmland.
+     */
     private static BlockModelDefinitionGenerator withSurfaceState(BlockModelDefinitionGenerator states, BlockVariant variant) {
         if (variant.hasSnowySurface()) {
             return ((MultiVariantGenerator) states).with(PropertyDispatch.modify(SnowyBlock.SNOWY)
@@ -84,7 +94,7 @@ final class SurfaceBlockModels {
         Identifier id = ModelLocationUtils.getModelLocation(block, suffix);
         int[] layers = { lower, upper };
         upload(models, id, variant, layers, parent, false);
-        if (block instanceof StairBlock && variant.hasRecessedTop()) {
+        if (block instanceof StairBlock && (variant.surfaceLayer() || variant.hasRecessedTop())) {
             upload(models, id.withSuffix("_inverted"), variant, layers, parent, true);
         }
         return id;
@@ -104,6 +114,9 @@ final class SurfaceBlockModels {
 
     private enum Surface { DRY, MOIST, SNOWY }
 
+    /**
+     * Builds a model from per-layer occupancy masks and the terrain textures.
+     */
     private static JsonObject createModel(BlockVariant variant, int[] layers, String parent, boolean inverted, Surface surface) {
         boolean snowy = surface == Surface.SNOWY;
         boolean tintedGrass = variant == BlockVariant.GRASS_BLOCK && !snowy;
@@ -152,11 +165,15 @@ final class SurfaceBlockModels {
         }
     }
 
+    /**
+     * Emits only the exposed faces of a quadrant. For inverted models, remaps faces and UVs to keep grass or nylium
+     * on the top edge and dirt or netherrack on the underside.
+     */
     private static void addQuarter(JsonArray elements, int[] layers, int x, int layer, int z,
                                    BlockVariant variant, boolean inverted, boolean tintedGrass) {
         boolean exposedTop = !occupied(layers, x, layer + 1, z);
         boolean recessed = variant.hasRecessedTop();
-        int bottom = layer * 8 + (inverted && layer == 0 ? 1 : 0);
+        int bottom = layer * 8 + (recessed && inverted && layer == 0 ? 1 : 0);
         int top = (layer + 1) * 8 - (recessed && !inverted && exposedTop ? 1 : 0);
         JsonObject faces = new JsonObject();
         JsonObject overlay = new JsonObject();
@@ -174,37 +191,38 @@ final class SurfaceBlockModels {
                 continue;
             }
 
-            String name = direction.getName();
+            Direction modelFace = inverted && direction.getAxis() != Direction.Axis.X ? direction.getOpposite() : direction;
+            String name = modelFace.getName();
             boolean boundary = outside(nx) || outside(ny) || outside(nz);
             if (!direction.getAxis().isHorizontal()) {
                 boolean upperFace = direction == Direction.UP;
                 boolean surface = upperFace != inverted;
                 boolean cull = boundary && (upperFace ? top == 16 : bottom == 0);
-                faces.add(name, face(direction, cull, surface ? "#top" : "#bottom", null, surface && tintedGrass));
+                faces.add(name, face(modelFace, cull, surface ? "#top" : "#bottom", null, surface && tintedGrass));
             } else {
-                int u = sideU(direction, x, z);
+                int u = sideU(modelFace, x, inverted ? 1 - z : z);
                 int v = variant.isGlass() ? 16 - top : exposedTop ? 0 : 8;
                 int vEnd = v + 8;
                 if (inverted) {
-                    v = top;
-                    vEnd = bottom;
+                    v = bottom;
+                    vEnd = top;
                 } else if (recessed && exposedTop) {
                     v = 1;
 
                 }
                 JsonArray uv = values(u, v, u + 8, vEnd);
-                faces.add(name, face(direction, boundary, "#side", uv, false));
-                if (tintedGrass && exposedTop) {
-                    overlay.add(name, face(direction, boundary, "#overlay", uv, true));
+                faces.add(name, face(modelFace, boundary, "#side", uv, false));
+                if (tintedGrass && (inverted ? layer == 0 : exposedTop)) {
+                    overlay.add(name, face(modelFace, boundary, "#overlay", uv, true));
                 }
             }
         }
-        elements.add(element(x, bottom, top, z, faces));
+        elements.add(element(x, bottom, top, z, faces, inverted));
         if (!overlay.isEmpty()) {
-            elements.add(element(x, bottom, top, z, overlay));
+            elements.add(element(x, bottom, top, z, overlay, inverted));
         }
         if (!riserBase.isEmpty()) {
-            elements.add(element(x, 7, 8, z, riserBase));
+            elements.add(element(x, 7, 8, z, riserBase, false));
         }
     }
 
@@ -241,7 +259,16 @@ final class SurfaceBlockModels {
         return face;
     }
 
-    private static JsonObject element(int x, int bottom, int top, int z, JsonObject faces) {
+    /**
+     * Converts the local quadrant to model coordinates, baking the rotation into upside-down stair geometry.
+     */
+    private static JsonObject element(int x, int bottom, int top, int z, JsonObject faces, boolean inverted) {
+        if (inverted) {
+            int oldBottom = bottom;
+            bottom = 16 - top;
+            top = 16 - oldBottom;
+            z = 1 - z;
+        }
         JsonObject element = new JsonObject();
         element.add("from", values(x * 8, bottom, z * 8));
         element.add("to", values(x * 8 + 8, top, z * 8 + 8));

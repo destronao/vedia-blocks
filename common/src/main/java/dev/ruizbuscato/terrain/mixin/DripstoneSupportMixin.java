@@ -18,6 +18,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * Extends stalactite attachment and growth to dripstone slabs and stairs.
+ */
 @Mixin(SpeleothemBlock.class)
 abstract class DripstoneSupportMixin {
     @Redirect(method = "canGrow", at = @At(value = "INVOKE",

@@ -11,12 +11,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+/**
+ * Applies the model that aligns crops and vegetation with their support in the vanilla renderer.
+ */
 @Mixin(ModelBlockRenderer.class)
 abstract class CropRenderMixin {
-    @ModifyVariable(method = "tesselateBlock", at = @At("HEAD"), argsOnly = true)
-    private BlockStateModel vediaBlocks$alignCropWithFarmland(BlockStateModel original, BlockQuadOutput output, float x, float y, float z,
-                                                    BlockAndTintGetter level, BlockPos pos, BlockState state,
-                                                    BlockStateModel model, long seed) {
-        return SteppedCropModel.wrap(original, level, pos, state);
+    @ModifyVariable(method = "tesselateBlock", at = @At("HEAD"), argsOnly = true, name = {"model", "arg7", "arg8"})
+    private BlockStateModel vediaBlocks$alignCropWithFarmland(BlockStateModel model, BlockQuadOutput output, float x, float y, float z,
+                                                    BlockAndTintGetter level, BlockPos pos, BlockState blockState) {
+        return SteppedCropModel.wrap(model, level, pos, blockState);
     }
 }

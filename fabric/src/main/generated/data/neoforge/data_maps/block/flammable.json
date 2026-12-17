@@ -543,6 +543,94 @@
     "vedia-blocks:stripped_spruce_wood_stairs": {
       "burn_odds": 5,
       "ignite_odds": 5
+    },
+    "vedia-blocks:spruce_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_spruce_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:oak_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_oak_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:birch_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_birch_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:jungle_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_jungle_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:acacia_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_acacia_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:dark_oak_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_dark_oak_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:mangrove_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_mangrove_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:cherry_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_cherry_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:pale_oak_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_pale_oak_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:poplar_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_poplar_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:bamboo_block_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "vedia-blocks:stripped_bamboo_block_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
     }
   }
 }

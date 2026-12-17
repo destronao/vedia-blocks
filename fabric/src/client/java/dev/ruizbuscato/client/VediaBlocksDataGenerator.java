@@ -28,9 +28,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.storage.loot.IntLimit;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -39,8 +41,13 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
+/**
+ * Registers shared resource providers and NeoForge-specific data providers.
+ * Running data generation on Fabric produces models, recipes, loot tables, tags, and data maps.
+ */
 public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator generator) {
@@ -53,7 +60,35 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(NeoForgeFlammabilityData::new);
 	}
 
+	/**
+	 * Generates crafting recipes and their unlock criteria.
+	 */
 	private static class BlockRecipes extends FabricRecipeProvider {
+		private static final Set<Block> STONECUTTING_MATERIALS = Set.of(
+				Blocks.DRIPSTONE_BLOCK,
+				Blocks.MAGMA_BLOCK,
+				Blocks.OBSIDIAN,
+				Blocks.CRYING_OBSIDIAN,
+				Blocks.NETHERRACK,
+				Blocks.BASALT,
+				Blocks.SMOOTH_BASALT,
+				Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS,
+				Blocks.END_STONE,
+				Blocks.QUARTZ_BRICKS,
+				Blocks.SMOOTH_STONE,
+				Blocks.CRACKED_STONE_BRICKS,
+				Blocks.DEEPSLATE,
+				Blocks.CRACKED_DEEPSLATE_BRICKS,
+				Blocks.CRACKED_DEEPSLATE_TILES,
+				Blocks.CUT_SANDSTONE,
+				Blocks.CUT_RED_SANDSTONE,
+				Blocks.COAL_BLOCK,
+				Blocks.RAW_IRON_BLOCK,
+				Blocks.RAW_COPPER_BLOCK,
+				Blocks.RAW_GOLD_BLOCK,
+				Blocks.TERRACOTTA
+		);
+
 		BlockRecipes(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 			super(output, registries);
 		}
@@ -74,6 +109,7 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 						stairs(VediaBlocks.stairsFor(wood), wood.source());
 						slab(RecipeCategory.BUILDING_BLOCKS, VediaBlocks.slabFor(wood), wood.source());
 						if (wood.hasFence()) {
+							wall(RecipeCategory.BUILDING_BLOCKS, VediaBlocks.wallFor(wood), wood.source());
 							fenceBuilder(VediaBlocks.fenceFor(wood), Ingredient.of(wood.source()))
 									.unlockedBy(getHasName(wood.source()), has(wood.source()))
 									.save(output);
@@ -86,9 +122,20 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 						if (variant == BlockVariant.FARMLAND) {
 							continue;
 						}
-						stairs(VediaBlocks.stairsFor(variant), variant.source());
+						Block source = variant.source();
+						Block stairs = VediaBlocks.stairsFor(variant);
+						boolean stonecutting = STONECUTTING_MATERIALS.contains(source)
+								|| Blocks.DYED_TERRACOTTA.asList().contains(source);
+						stairs(stairs, source);
+						if (stonecutting) {
+							stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, stairs, source);
+						}
 						if (variant.hasSlab()) {
-							slab(RecipeCategory.BUILDING_BLOCKS, VediaBlocks.slabFor(variant), variant.source());
+							Block slab = VediaBlocks.slabFor(variant);
+							slab(RecipeCategory.BUILDING_BLOCKS, slab, source);
+							if (stonecutting) {
+								stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, slab, source, 2);
+							}
 						}
 					}
 				}
@@ -118,6 +165,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 		}
 	}
 
+	/**
+	 * Generates block loot with special cases for Silk Touch, Fortune, and double slabs.
+	 */
 	private static class BlockDrops extends FabricBlockLootSubProvider {
 		private static final Map<BlockVariant, BlockVariant> SOIL_DROPS = Map.of(
 				BlockVariant.GRASS_BLOCK, BlockVariant.DIRT,
@@ -142,6 +192,7 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 				if (wood.hasFence()) {
 					dropSelf(VediaBlocks.fenceFor(wood));
 					dropSelf(VediaBlocks.fenceGateFor(wood));
+					dropSelf(VediaBlocks.wallFor(wood));
 				}
 			}
 			for (BlockVariant variant : BlockVariant.ALL) {
@@ -169,9 +220,15 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 					add(VediaBlocks.slabFor(variant), block -> gravelDrops(block, true));
 					continue;
 				}
-				if (variant.isGlass() && variant.source() != Blocks.TINTED_GLASS) {
+				if (variant.source() == Blocks.RED_MUSHROOM_BLOCK || variant.source() == Blocks.BROWN_MUSHROOM_BLOCK) {
+					Item mushroom = variant.source() == Blocks.RED_MUSHROOM_BLOCK ? Items.RED_MUSHROOM : Items.BROWN_MUSHROOM;
+					add(VediaBlocks.stairsFor(variant), block -> mushroomDrops(block, mushroom));
+					add(VediaBlocks.slabFor(variant), block -> mushroomDrops(block, mushroom));
+					continue;
+				}
+				if (variant.source() == Blocks.MUSHROOM_STEM || (variant.isGlass() && variant.source() != Blocks.TINTED_GLASS)) {
 					dropWhenSilkTouch(VediaBlocks.stairsFor(variant));
-					add(VediaBlocks.slabFor(variant), this::glassSlabDrops);
+					add(VediaBlocks.slabFor(variant), this::silkTouchSlabDrops);
 					continue;
 				}
 				dropSelf(VediaBlocks.stairsFor(variant));
@@ -193,6 +250,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 					.add(pieces.otherwise(applyExplosionDecay(slab, fallback))));
 		}
 
+		/**
+		 * Applies the flint chance. For gravel slabs, flint is available only from a double slab.
+		 */
 		private LootTable.Builder gravelDrops(Block block, boolean slab) {
 			var flint = LootItem.lootTableItem(Items.FLINT).when(doesNotHaveSilkTouch());
 			var pieces = LootItem.lootTableItem(block);
@@ -211,6 +271,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 					.hasProperty(SlabBlock.TYPE, SlabType.DOUBLE));
 		}
 
+		/**
+		 * Drops the number of layers in the broken block's state.
+		 */
 		private LootTable.Builder layerDrops(Block layer) {
 			var item = LootItem.lootTableItem(layer);
 			for (int count = 2; count <= GranularLayerBlock.MAX_LAYERS; count++) {
@@ -222,7 +285,20 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 					.add(applyExplosionDecay(layer, item)));
 		}
 
-		private LootTable.Builder glassSlabDrops(Block slab) {
+		/** Uses the vanilla mushroom cap roll once per broken block, including double slabs. */
+		private LootTable.Builder mushroomDrops(Block block, Item mushroom) {
+			var pieces = LootItem.lootTableItem(block).when(hasSilkTouch());
+			if (block instanceof SlabBlock) {
+				pieces.apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)).when(isDoubleSlab(block)));
+			}
+			var mushrooms = LootItem.lootTableItem(mushroom)
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(-6, 2)))
+					.apply(LimitCount.limitCount(IntLimit.lowerBound(0)));
+			return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+					.add(pieces.otherwise(applyExplosionDecay(block, mushrooms))));
+		}
+
+		private LootTable.Builder silkTouchSlabDrops(Block slab) {
 			return LootTable.lootTable().withPool(LootPool.lootPool()
 					.when(hasSilkTouch())
 					.setRolls(ContextIntProviders.exactly(1))
@@ -242,6 +318,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 		}
 	}
 
+	/**
+	 * Adds shapes to the tags used for tools, connections, crops, and other vanilla behavior.
+	 */
 	private static class BlockTagsProvider extends TagsProvider<Block> {
 		BlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 			super(output, Registries.BLOCK, registries);
@@ -253,6 +332,7 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 			var woodenSlabs = tag(BlockTags.WOODEN_SLABS);
 			var woodenFences = tag(BlockTags.WOODEN_FENCES);
 			var fenceGates = tag(BlockTags.FENCE_GATES);
+			var walls = tag(BlockTags.WALLS);
 			for (WoodVariant wood : WoodVariant.ALL) {
 				var key = VediaBlocks.slabFor(wood).builtInRegistryHolder().key();
 				axe.add(key);
@@ -261,6 +341,9 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 				if (wood.hasFence()) {
 					woodenFences.add(VediaBlocks.fenceFor(wood).builtInRegistryHolder().key());
 					fenceGates.add(VediaBlocks.fenceGateFor(wood).builtInRegistryHolder().key());
+					var wall = VediaBlocks.wallFor(wood).builtInRegistryHolder().key();
+					walls.add(wall);
+					axe.add(wall);
 				}
 			}
 

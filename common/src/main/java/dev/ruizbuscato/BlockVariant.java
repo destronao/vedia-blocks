@@ -20,6 +20,17 @@ import static net.minecraft.tags.BlockTags.MINEABLE_WITH_HOE;
 import static net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE;
 import static net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL;
 
+/**
+ * Defines a material in the stair and slab catalog outside the wood catalog.
+ * <p>Each entry uses a vanilla block as the reference for textures and behavior.
+ *
+ * @param source reference vanilla block
+ * @param sideTexture texture for the vertical faces
+ * @param topTexture texture for the top face
+ * @param bottomTexture texture for the bottom face
+ * @param miningTool effective mining tool tag, or {@code null} if none is added
+ * @param surfaceLayer whether the model needs to keep the surface layer on top
+ */
 public record BlockVariant(
         Block source,
         String sideTexture,
@@ -108,6 +119,7 @@ public record BlockVariant(
             uniform(Blocks.WARPED_WART_BLOCK, HOE),
             uniform(Blocks.RED_MUSHROOM_BLOCK, AXE),
             uniform(Blocks.BROWN_MUSHROOM_BLOCK, AXE),
+            uniform(Blocks.MUSHROOM_STEM, AXE),
             HAY_BLOCK,
             FARMLAND
     ));
@@ -120,6 +132,9 @@ public record BlockVariant(
             Blocks.RAW_GOLD_BLOCK, BlockTags.NEEDS_IRON_TOOL
     );
 
+    /**
+     * Extends the catalog with the stained glass and dyed terracotta collections.
+     */
     private static List<BlockVariant> withGlassAndTerracotta(List<BlockVariant> materials) {
         List<BlockVariant> variants = new ArrayList<>(materials);
         variants.add(uniform(Blocks.GLASS, null));
@@ -167,23 +182,38 @@ public record BlockVariant(
         return source == Blocks.GLASS || source == Blocks.TINTED_GLASS || source instanceof StainedGlassBlock;
     }
 
+    /**
+     * Returns whether this shape needs a block property and model for a snowy surface.
+     */
     public boolean hasSnowySurface() {
         return this == GRASS_BLOCK || this == MYCELIUM || this == PODZOL;
     }
 
+    /**
+     * Returns whether the surface should sit one pixel below its usual height.
+     */
     public boolean hasRecessedTop() {
         return this == DIRT_PATH || this == FARMLAND;
     }
 
+    /**
+     * Returns whether the catalog also registers a slab for this material.
+     */
     public boolean hasSlab() {
         return source != Blocks.SMOOTH_STONE && source != Blocks.CUT_SANDSTONE
                 && source != Blocks.CUT_RED_SANDSTONE;
     }
 
+    /**
+     * Returns the required tool tier tag, or {@code null} if none is required.
+     */
     public @Nullable TagKey<Block> miningLevel() {
         return MINING_LEVELS.get(source);
     }
 
+    /**
+     * Creates shape properties from the original state, with separate geometry and loot.
+     */
     public BlockBehaviour.Properties newProperties() {
         var state = source.defaultBlockState();
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()

@@ -12,6 +12,9 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import java.util.List;
 
+/**
+ * NeoForge client event subscriber that applies biome tinting to grass shapes.
+ */
 @EventBusSubscriber(modid = "vedia_blocks", value = Dist.CLIENT)
 public final class VediaBlocksNeoForgeClient {
     @SubscribeEvent

@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * Lets segmented vegetation use dry slabs and stairs as support.
+ */
 @Mixin({LeafLitterBlock.class, VegetationBlock.class})
 abstract class GroundCoverPlacementMixin {
     @Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)

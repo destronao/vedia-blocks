@@ -19,10 +19,22 @@ import org.joml.Vector3fc;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Adapts the quads of a plant model to the support beneath it.
+ * <p>The model can be clipped by quadrant so that each part follows the height of its stair tread.
+ *
+ * @param original vanilla model supplying the geometry and materials
+ * @param shiftedQuarters bit mask of quadrants that receive the step offset
+ * @param stepOffset vertical shift for the selected quadrants
+ * @param offset translation applied to every quad
+ */
 public record SteppedCropModel(BlockStateModel original, int shiftedQuarters, float stepOffset, Vec3 offset) implements BlockStateModel {
     private static final float DIVIDER = 0.5F;
 
 
+    /**
+     * Returns a wrapped model when the plant or ground cover must move to match its support.
+     */
     public static BlockStateModel wrap(BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state) {
         int raisedRoots = TerrainVegetation.raisedRootQuarters(level, pos, state);
         if (raisedRoots != 0) {
@@ -33,6 +45,9 @@ public record SteppedCropModel(BlockStateModel original, int shiftedQuarters, fl
         return lowQuarters != 0 || offset != Vec3.ZERO ? new SteppedCropModel(model, lowQuarters, -0.5F, offset) : model;
     }
 
+    /**
+     * Collects the original parts and wraps the newly added ones. This also implements the model interface used by Fabric.
+     */
     @Override
     public void collectParts(RandomSource random, List<BlockStateModelPart> parts) {
         int first = parts.size();
@@ -52,6 +67,9 @@ public record SteppedCropModel(BlockStateModel original, int shiftedQuarters, fl
         return original.materialFlags();
     }
 
+    /**
+     * Retains the original material and adjusts the quad geometry when queried.
+     */
     private record Part(BlockStateModelPart original, int shiftedQuarters, float stepOffset, Vec3 offset) implements BlockStateModelPart {
         @Override
         public List<BakedQuad> getQuads(Direction face) {
@@ -98,6 +116,9 @@ public record SteppedCropModel(BlockStateModel original, int shiftedQuarters, fl
         return new Vector3f(vertex).add((float) offset.x, (float) offset.y, (float) offset.z);
     }
 
+    /**
+     * Splits the quad on the quadrant boundaries and moves each fragment to the height of its tread.
+     */
     private static void addSteppedQuad(List<BakedQuad> result, BakedQuad quad, int shiftedQuarters, float offset) {
         List<Vertex> polygon = List.of(Vertex.from(quad, 0), Vertex.from(quad, 1),
                 Vertex.from(quad, 2), Vertex.from(quad, 3));
@@ -106,7 +127,6 @@ public record SteppedCropModel(BlockStateModel original, int shiftedQuarters, fl
             return;
         }
 
-        // Clip the plant planes along the step edges, interpolating their UVs at each cut.
         for (int x = 0; x < 2; x++) {
             List<Vertex> column = clip(polygon, Direction.Axis.X, x == 0);
             for (int z = 0; z < 2; z++) {
@@ -117,6 +137,9 @@ public record SteppedCropModel(BlockStateModel original, int shiftedQuarters, fl
         }
     }
 
+    /**
+     * Clips the polygon to the step plane and interpolates texture coordinates at each intersection.
+     */
     private static List<Vertex> clip(List<Vertex> polygon, Direction.Axis axis, boolean lower) {
         if (polygon.isEmpty()) {
             return polygon;
@@ -152,11 +175,13 @@ public record SteppedCropModel(BlockStateModel original, int shiftedQuarters, fl
         return result;
     }
 
+    /**
+     * Emits quads. Triangular fragments repeat their final vertex to match the renderer's input format.
+     */
     private static void addPolygon(List<BakedQuad> output, BakedQuad source, List<Vertex> vertices, float yOffset) {
         if (vertices.size() == 4) {
             output.add(bake(source, vertices.get(0), vertices.get(1), vertices.get(2), vertices.get(3), yOffset));
         } else {
-            // The renderer takes quads. Repeat the last vertex of each triangle.
             for (int i = 1; i < vertices.size() - 1; i++) {
                 Vertex last = vertices.get(i + 1);
                 output.add(bake(source, vertices.getFirst(), vertices.get(i), last, last, yOffset));

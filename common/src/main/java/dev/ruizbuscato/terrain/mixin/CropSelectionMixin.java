@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * Lets the player target an offset plant when the ray passes through the block supporting it.
+ */
 @Mixin(BlockGetter.class)
 interface CropSelectionMixin {
     @Inject(method = "lambda$clip$0", at = @At("RETURN"), cancellable = true)
@@ -21,7 +24,6 @@ interface CropSelectionMixin {
             return;
         }
 
-        // A ray can enter the support without visiting the plant's logical block position.
         BlockGetter level = (BlockGetter) this;
         BlockHitResult original = info.getReturnValue();
         BlockHitResult nearest = original;

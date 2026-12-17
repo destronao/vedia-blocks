@@ -27,9 +27,6 @@
     "DripstoneParticleMixin",
     "SnowLayerMixin"
   ],
-  "client": [
-    "CropRenderMixin"
-  ],
   "injectors": {
     "defaultRequire": 1
   }

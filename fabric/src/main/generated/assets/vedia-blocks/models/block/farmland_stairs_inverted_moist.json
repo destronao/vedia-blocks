@@ -1,136 +1,55 @@
 {
-  "parent": "minecraft:block/stairs",
   "elements": [
     {
       "faces": {
         "down": {
-          "texture": "#top"
-        },
-        "north": {
-          "cullface": "north",
-          "texture": "#side",
-          "uv": [
-            8,
-            8,
-            16,
-            1
-          ]
-        },
-        "up": {
           "texture": "#bottom"
-        },
-        "west": {
-          "cullface": "west",
-          "texture": "#side",
-          "uv": [
-            0,
-            8,
-            8,
-            1
-          ]
-        }
-      },
-      "from": [
-        0,
-        1,
-        0
-      ],
-      "to": [
-        8,
-        8,
-        8
-      ]
-    },
-    {
-      "faces": {
-        "down": {
-          "texture": "#top"
-        },
-        "east": {
-          "cullface": "east",
-          "texture": "#side",
-          "uv": [
-            8,
-            8,
-            16,
-            1
-          ]
-        },
-        "north": {
-          "cullface": "north",
-          "texture": "#side",
-          "uv": [
-            0,
-            8,
-            8,
-            1
-          ]
-        }
-      },
-      "from": [
-        8,
-        1,
-        0
-      ],
-      "to": [
-        16,
-        8,
-        8
-      ]
-    },
-    {
-      "faces": {
-        "down": {
-          "texture": "#top"
         },
         "south": {
           "cullface": "south",
           "texture": "#side",
           "uv": [
             0,
+            1,
             8,
-            8,
-            1
+            8
           ]
         },
         "up": {
-          "texture": "#bottom"
+          "texture": "#top"
         },
         "west": {
           "cullface": "west",
           "texture": "#side",
           "uv": [
             8,
-            8,
+            1,
             16,
-            1
+            8
           ]
         }
       },
       "from": [
         0,
-        1,
+        8,
         8
       ],
       "to": [
         8,
-        8,
+        15,
         16
       ]
     },
     {
       "faces": {
-        "down": {
-          "texture": "#top"
-        },
         "east": {
           "cullface": "east",
           "texture": "#side",
           "uv": [
             0,
+            1,
             8,
-            8,
-            1
+            8
           ]
         },
         "south": {
@@ -138,21 +57,64 @@
           "texture": "#side",
           "uv": [
             8,
-            8,
+            1,
             16,
-            1
+            8
           ]
+        },
+        "up": {
+          "texture": "#top"
         }
       },
       "from": [
         8,
-        1,
+        8,
         8
       ],
       "to": [
         16,
-        8,
+        15,
         16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#side",
+          "uv": [
+            8,
+            1,
+            16,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side",
+          "uv": [
+            0,
+            1,
+            8,
+            8
+          ]
+        }
+      },
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        8,
+        15,
+        8
       ]
     },
     {
@@ -162,7 +124,7 @@
           "texture": "#side",
           "uv": [
             8,
-            16,
+            1,
             16,
             8
           ]
@@ -172,23 +134,13 @@
           "texture": "#side",
           "uv": [
             0,
-            16,
+            1,
             8,
             8
           ]
         },
         "up": {
-          "cullface": "up",
-          "texture": "#bottom"
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            0,
-            16,
-            8,
-            8
-          ]
+          "texture": "#top"
         }
       },
       "from": [
@@ -198,20 +150,24 @@
       ],
       "to": [
         16,
-        16,
+        15,
         8
       ]
     },
     {
       "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
         "east": {
           "cullface": "east",
           "texture": "#side",
           "uv": [
             0,
-            16,
             8,
-            8
+            8,
+            16
           ]
         },
         "south": {
@@ -219,37 +175,81 @@
           "texture": "#side",
           "uv": [
             8,
+            8,
             16,
-            16,
-            8
+            16
           ]
-        },
-        "up": {
-          "cullface": "up",
-          "texture": "#bottom"
         },
         "west": {
           "texture": "#side",
           "uv": [
             8,
+            8,
             16,
-            16,
-            8
+            16
           ]
         }
       },
       "from": [
         8,
-        8,
+        0,
         8
       ],
       "to": [
         16,
-        16,
+        8,
         16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#side",
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ]
+        }
+      },
+      "from": [
+        8,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        8
       ]
     }
   ],
+  "parent": "minecraft:block/stairs",
   "textures": {
     "bottom": "minecraft:block/dirt",
     "particle": "minecraft:block/dirt",

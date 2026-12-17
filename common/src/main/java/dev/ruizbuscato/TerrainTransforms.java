@@ -17,9 +17,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
+/**
+ * Builds the shovel and hoe rules for terrain shapes.
+ * <p>Fabric registers them at runtime and NeoForge's data generator serializes them as data.
+ */
 public final class TerrainTransforms {
     private TerrainTransforms() {}
 
+    /**
+     * Creates flattening and tilling rules for stairs and slabs. Preserves compatible properties
+     * when replacing the material and retains the root drops when tilling rooted dirt.
+     *
+     * @param stairs lookup for registered stairs by material
+     * @param slabs lookup for registered slabs by material
+     * @return rules grouped by tool action
+     */
     public static Map<ResourceKey<BlockTransformer>, List<BlockTransformData>> create(
             Function<BlockVariant, Block> stairs, Function<BlockVariant, Block> slabs) {
         var flatten = RuleBasedStateProvider.builder();

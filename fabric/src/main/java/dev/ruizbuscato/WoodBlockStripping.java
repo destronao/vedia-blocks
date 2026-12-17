@@ -14,6 +14,10 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Registers axe stripping for wood shapes on Fabric.
+ * The stripped variant retains the block state, including connections and waterlogging where applicable.
+ */
 final class WoodBlockStripping {
     static void register() {
         Map<Block, Block> strippedByBlock = new HashMap<>();
@@ -25,6 +29,7 @@ final class WoodBlockStripping {
                 if (wood.hasFence()) {
                     strippedByBlock.put(VediaBlocks.fenceFor(wood), VediaBlocks.fenceFor(stripped));
                     strippedByBlock.put(VediaBlocks.fenceGateFor(wood), VediaBlocks.fenceGateFor(stripped));
+                    strippedByBlock.put(VediaBlocks.wallFor(wood), VediaBlocks.wallFor(stripped));
                 }
             }
         }

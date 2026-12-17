@@ -39,58 +39,48 @@
       "model": "vedia-blocks:block/mycelium_stairs_snowy"
     },
     "facing=east,half=top,shape=inner_left,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted",
+      "uvlock": true
     },
     "facing=east,half=top,shape=inner_left,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner_snowy",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted_snowy",
+      "uvlock": true
     },
     "facing=east,half=top,shape=inner_right,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,shape=inner_right,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,shape=outer_left,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted",
+      "uvlock": true
     },
     "facing=east,half=top,shape=outer_left,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer_snowy",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted_snowy",
+      "uvlock": true
     },
     "facing=east,half=top,shape=outer_right,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,shape=outer_right,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=east,half=top,shape=straight,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_inverted",
+      "uvlock": true
     },
     "facing=east,half=top,shape=straight,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_snowy",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_inverted_snowy",
+      "uvlock": true
     },
     "facing=north,half=bottom,shape=inner_left,snowy=false": {
       "model": "vedia-blocks:block/mycelium_stairs_inner",
@@ -143,59 +133,49 @@
       "y": 270
     },
     "facing=north,half=top,shape=inner_left,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,shape=inner_left,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,shape=inner_right,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted",
+      "uvlock": true
     },
     "facing=north,half=top,shape=inner_right,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner_snowy",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted_snowy",
+      "uvlock": true
     },
     "facing=north,half=top,shape=outer_left,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,shape=outer_left,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,shape=outer_right,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted",
+      "uvlock": true
     },
     "facing=north,half=top,shape=outer_right,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer_snowy",
-      "uvlock": true,
-      "x": 180
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted_snowy",
+      "uvlock": true
     },
     "facing=north,half=top,shape=straight,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs",
+      "model": "vedia-blocks:block/mycelium_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=north,half=top,shape=straight,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=south,half=bottom,shape=inner_left,snowy=false": {
@@ -241,63 +221,53 @@
       "y": 90
     },
     "facing=south,half=top,shape=inner_left,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,shape=inner_left,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,shape=inner_right,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,shape=inner_right,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,shape=outer_left,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,shape=outer_left,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,shape=outer_right,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,shape=outer_right,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=south,half=top,shape=straight,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs",
+      "model": "vedia-blocks:block/mycelium_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=south,half=top,shape=straight,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 90
     },
     "facing=west,half=bottom,shape=inner_left,snowy=false": {
@@ -351,63 +321,53 @@
       "y": 180
     },
     "facing=west,half=top,shape=inner_left,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,shape=inner_left,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,shape=inner_right,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,shape=inner_right,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_inner_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inner_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,shape=outer_left,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,shape=outer_left,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,shape=outer_right,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,shape=outer_right,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_outer_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_outer_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 270
     },
     "facing=west,half=top,shape=straight,snowy=false": {
-      "model": "vedia-blocks:block/mycelium_stairs",
+      "model": "vedia-blocks:block/mycelium_stairs_inverted",
       "uvlock": true,
-      "x": 180,
       "y": 180
     },
     "facing=west,half=top,shape=straight,snowy=true": {
-      "model": "vedia-blocks:block/mycelium_stairs_snowy",
+      "model": "vedia-blocks:block/mycelium_stairs_inverted_snowy",
       "uvlock": true,
-      "x": 180,
       "y": 180
     }
   }

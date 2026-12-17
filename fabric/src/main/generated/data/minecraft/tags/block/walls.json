@@ -1,0 +1,30 @@
+{
+  "values": [
+    "vedia-blocks:spruce_wood_wall",
+    "vedia-blocks:stripped_spruce_wood_wall",
+    "vedia-blocks:oak_wood_wall",
+    "vedia-blocks:stripped_oak_wood_wall",
+    "vedia-blocks:birch_wood_wall",
+    "vedia-blocks:stripped_birch_wood_wall",
+    "vedia-blocks:jungle_wood_wall",
+    "vedia-blocks:stripped_jungle_wood_wall",
+    "vedia-blocks:acacia_wood_wall",
+    "vedia-blocks:stripped_acacia_wood_wall",
+    "vedia-blocks:dark_oak_wood_wall",
+    "vedia-blocks:stripped_dark_oak_wood_wall",
+    "vedia-blocks:mangrove_wood_wall",
+    "vedia-blocks:stripped_mangrove_wood_wall",
+    "vedia-blocks:cherry_wood_wall",
+    "vedia-blocks:stripped_cherry_wood_wall",
+    "vedia-blocks:pale_oak_wood_wall",
+    "vedia-blocks:stripped_pale_oak_wood_wall",
+    "vedia-blocks:poplar_wood_wall",
+    "vedia-blocks:stripped_poplar_wood_wall",
+    "vedia-blocks:crimson_hyphae_wall",
+    "vedia-blocks:stripped_crimson_hyphae_wall",
+    "vedia-blocks:warped_hyphae_wall",
+    "vedia-blocks:stripped_warped_hyphae_wall",
+    "vedia-blocks:bamboo_block_wall",
+    "vedia-blocks:stripped_bamboo_block_wall"
+  ]
+}

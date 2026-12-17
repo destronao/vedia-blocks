@@ -13,6 +13,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 
+/**
+ * Gives axe stripping priority over opening or closing a fence gate.
+ * NeoForge applies the native transform through the axe data map.
+ */
 final class StrippableFenceGateBlock extends FenceGateBlock {
     StrippableFenceGateBlock(Properties properties) {
         super(WoodType.OAK, properties);
@@ -23,7 +27,6 @@ final class StrippableFenceGateBlock extends FenceGateBlock {
                                           Player player, InteractionHand hand, BlockHitResult hit) {
         var transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
         if (transformer != null && transformer.is(BlockTransformers.AXE)) {
-            // Let the axe apply the native transform before the gate can open or close.
             return InteractionResult.PASS;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);

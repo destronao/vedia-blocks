@@ -11,6 +11,10 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 
 import java.util.Map;
 
+/**
+ * Sets fuel and composting properties for compatible block items.
+ * Slabs and stairs can have different burn times for the same material.
+ */
 public final class ShapeItemProperties {
     private static final ResourceKey<ContextIntProvider> COAL_SLAB_BURN_TIME = ResourceKey.create(
             Registries.CONTEXT_INT_PROVIDER, Identifier.fromNamespaceAndPath(WoodVariant.NAMESPACE, "cooking/time_coal_slab"));
@@ -28,6 +32,9 @@ public final class ShapeItemProperties {
 
     private ShapeItemProperties() {}
 
+    /**
+     * Applies the appropriate burn time for a combustible wood shape.
+     */
     public static Item.Properties wood(Item.Properties properties, WoodVariant wood, boolean slab) {
         if (wood.source().defaultBlockState().ignitedByLava()) {
             properties.cookingFuel(slab ? ContextIntProviders.COOKING_TIME_WOOD_SLABS : ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
@@ -35,6 +42,9 @@ public final class ShapeItemProperties {
         return properties;
     }
 
+    /**
+     * Applies composting or fuel values for materials supported by the catalog.
+     */
     public static Item.Properties material(Item.Properties properties, BlockVariant variant, boolean slab) {
         var source = variant.source();
         var composting = COMPOSTING.get(source);

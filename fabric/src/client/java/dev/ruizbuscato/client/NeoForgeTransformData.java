@@ -21,6 +21,10 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateP
 import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
 
+/**
+ * Serializes wood stripping and terrain transforms into a NeoForge data map.
+ * Stripping preserves compatible properties from the original block.
+ */
 final class NeoForgeTransformData implements DataProvider {
     private final Path path;
     private final CompletableFuture<HolderLookup.Provider> registries;
@@ -46,6 +50,8 @@ final class NeoForgeTransformData implements DataProvider {
                             new CopyPropertiesProvider(VediaBlocks.fenceFor(stripped)));
                     rules.ifTrueThenProvide(BlockPredicate.matchesBlocks(VediaBlocks.fenceGateFor(wood)),
                             new CopyPropertiesProvider(VediaBlocks.fenceGateFor(stripped)));
+                    rules.ifTrueThenProvide(BlockPredicate.matchesBlocks(VediaBlocks.wallFor(wood)),
+                            new CopyPropertiesProvider(VediaBlocks.wallFor(stripped)));
                 }
             }
         }

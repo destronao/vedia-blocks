@@ -12,13 +12,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
+/**
+ * Moves drip particles to the exposed tip of an offset stalactite.
+ */
 @Mixin(PointedDripstoneBlock.class)
 abstract class DripstoneParticleMixin {
     @ModifyArgs(method = "spawnDripParticle(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/Fluid;Lnet/minecraft/core/BlockPos;)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
-    private static void vediaBlocks$dripFromAlignedTip(Args args, Level level, BlockPos tip, BlockState state,
-                                                       Fluid fluid, BlockPos source) {
-        Vec3 offset = DripstoneSupport.offset(level, tip, state);
+    private static void vediaBlocks$dripFromAlignedTip(Args args, Level level, BlockPos stalactiteTipPos, BlockState stalactiteTipState,
+                                                       Fluid fluidAbove, BlockPos posAbove) {
+        Vec3 offset = DripstoneSupport.offset(level, stalactiteTipPos, stalactiteTipState);
         if (offset != Vec3.ZERO) {
             args.set(1, args.<Double>get(1) + offset.x);
             args.set(2, args.<Double>get(2) + offset.y);

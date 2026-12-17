@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -23,6 +24,10 @@ import net.neoforged.neoforge.fluids.FluidInteractionRegistry;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+/**
+ * NeoForge entry point. Registers blocks and items from the shared catalogs, adds them to the
+ * creative tab, and lets shaped soul soil participate in basalt formation.
+ */
 @Mod("vedia_blocks")
 public class VediaBlocksNeoForge {
     private static final DeferredRegister.Blocks BLOCKS =
@@ -30,6 +35,9 @@ public class VediaBlocksNeoForge {
     private static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(WoodVariant.NAMESPACE);
 
+    /**
+     * Registers the catalog's shapes and subscribes their event handlers to the mod event bus.
+     */
     public VediaBlocksNeoForge(IEventBus modBus) {
         for (WoodVariant wood : WoodVariant.ALL) {
             DeferredBlock<StairBlock> stairs = BLOCKS.registerBlock(
@@ -60,6 +68,9 @@ public class VediaBlocksNeoForge {
                         wood::newProperties
                 );
                 ITEMS.registerSimpleBlockItem(gate);
+
+                DeferredBlock<WallBlock> wall = BLOCKS.registerBlock(wood.wallId(), WallBlock::new, wood::newShapeProperties);
+                ITEMS.registerSimpleBlockItem(wall);
             }
         }
 
@@ -89,6 +100,9 @@ public class VediaBlocksNeoForge {
         modBus.addListener(this::registerBasaltInteraction);
     }
 
+    /**
+     * Enables basalt formation over shaped soul soil when lava touches blue ice.
+     */
     private void registerBasaltInteraction(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> FluidInteractionRegistry.addInteraction(NeoForgeMod.LAVA_TYPE.value(),
                 new FluidInteractionRegistry.InteractionInformation((level, lavaPos, neighbor, fluid) -> {

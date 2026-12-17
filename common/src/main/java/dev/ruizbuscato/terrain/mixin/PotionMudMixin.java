@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+/**
+ * Preserves the geometry of a dirt slab or stair when a water bottle converts it to mud.
+ */
 @Mixin(PotionItem.class)
 abstract class PotionMudMixin {
     @Redirect(method = "useOn", at = @At(value = "INVOKE",

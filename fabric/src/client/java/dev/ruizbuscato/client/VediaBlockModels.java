@@ -22,6 +22,10 @@ import net.minecraft.world.level.block.Block;
 
 import java.util.Optional;
 
+/**
+ * Generates block states and inventory models for both loaders.
+ * Uses Minecraft's templates and delegates custom surface geometry to {@link SurfaceBlockModels}.
+ */
 public class VediaBlockModels extends FabricModelProvider {
     public VediaBlockModels(FabricPackOutput output) {
         super(output);
@@ -35,6 +39,7 @@ public class VediaBlockModels extends FabricModelProvider {
             if (wood.hasFence()) {
                 generateFenceModel(models, wood);
                 generateFenceGateModel(models, wood);
+                generateWallModel(models, wood);
             }
         }
         for (BlockVariant variant : BlockVariant.ALL) {
@@ -59,6 +64,9 @@ public class VediaBlockModels extends FabricModelProvider {
         }
     }
 
+    /**
+     * Generates models at increasing heights for sand and gravel, with a full cube at eight layers.
+     */
     private void generateLayerModels(BlockModelGenerators models, Block material) {
         Block layer = VediaBlocks.layerFor(material);
         Material texture = material("minecraft:block/" + BuiltInRegistries.BLOCK.getKey(material).getPath());
@@ -80,6 +88,9 @@ public class VediaBlockModels extends FabricModelProvider {
         models.registerSimpleItemModel(layer, ModelLocationUtils.getModelLocation(layer, "_height2"));
     }
 
+    /**
+     * Maps the wood's cut textures onto straight, inner, and outer stair models.
+     */
     private void generateStairsModel(BlockModelGenerators models, WoodVariant wood) {
         Block stairs = VediaBlocks.stairsFor(wood);
 
@@ -168,6 +179,26 @@ public class VediaBlockModels extends FabricModelProvider {
         models.registerSimpleItemModel(gate, closed);
     }
 
+    /**
+     * Generates the post, low and tall sides, and inventory model using the existing wood texture.
+     */
+    private void generateWallModel(BlockModelGenerators models, WoodVariant wood) {
+        Block wall = VediaBlocks.wallFor(wood);
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.WALL, material(wood.sideTexture()));
+
+        Identifier post = ModelTemplates.WALL_POST.create(wall, textures, models.modelOutput);
+        Identifier low = ModelTemplates.WALL_LOW_SIDE.create(wall, textures, models.modelOutput);
+        Identifier tall = ModelTemplates.WALL_TALL_SIDE.create(wall, textures, models.modelOutput);
+        Identifier inventory = ModelTemplates.WALL_INVENTORY.create(wall, textures, models.modelOutput);
+
+        models.blockStateOutput.accept(BlockModelGenerators.createWall(wall,
+                BlockModelGenerators.plainVariant(post),
+                BlockModelGenerators.plainVariant(low),
+                BlockModelGenerators.plainVariant(tall)));
+        models.registerSimpleItemModel(wall, inventory);
+    }
+
     private static ModelTemplate cutTemplate(String name, String suffix) {
         return new ModelTemplate(
                 Optional.of(Identifier.fromNamespaceAndPath(
@@ -183,6 +214,5 @@ public class VediaBlockModels extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators models) {
-        // Los modelos de bloque también se usan en el inventario.
     }
 }

@@ -2,13 +2,16 @@ license = "GPL-3.0-only"
 
 [[mods]]
 modId = "vedia_blocks"
-version = "1.0.2"
+version = "${version}"
 displayName = "Vedia Blocks"
 logoFile = "vedia-blocks-icon.png"
 description = "Variantes de bloques de construcción."
 
 [[mixins]]
 config = "vedia-blocks.terrain.mixins.json"
+
+[[mixins]]
+config = "vedia-blocks.terrain.client.mixins.json"
 
 [[dependencies.vedia_blocks]]
 modId = "minecraft"

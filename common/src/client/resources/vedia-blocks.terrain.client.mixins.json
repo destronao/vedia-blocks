@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.ruizbuscato.terrain.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "CropRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
