@@ -131,6 +131,8 @@
     "vedia-blocks:warped_hyphae_wall",
     "vedia-blocks:stripped_warped_hyphae_wall",
     "vedia-blocks:bamboo_block_wall",
-    "vedia-blocks:stripped_bamboo_block_wall"
+    "vedia-blocks:stripped_bamboo_block_wall",
+    "vedia-blocks:mushroom_stem_stairs",
+    "vedia-blocks:mushroom_stem_slab"
   ]
 }

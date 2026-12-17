@@ -28,9 +28,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.storage.loot.IntLimit;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -181,9 +183,15 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 					add(VediaBlocks.slabFor(variant), block -> gravelDrops(block, true));
 					continue;
 				}
-				if (variant.isGlass() && variant.source() != Blocks.TINTED_GLASS) {
+				if (variant.source() == Blocks.RED_MUSHROOM_BLOCK || variant.source() == Blocks.BROWN_MUSHROOM_BLOCK) {
+					Item mushroom = variant.source() == Blocks.RED_MUSHROOM_BLOCK ? Items.RED_MUSHROOM : Items.BROWN_MUSHROOM;
+					add(VediaBlocks.stairsFor(variant), block -> mushroomDrops(block, mushroom));
+					add(VediaBlocks.slabFor(variant), block -> mushroomDrops(block, mushroom));
+					continue;
+				}
+				if (variant.source() == Blocks.MUSHROOM_STEM || (variant.isGlass() && variant.source() != Blocks.TINTED_GLASS)) {
 					dropWhenSilkTouch(VediaBlocks.stairsFor(variant));
-					add(VediaBlocks.slabFor(variant), this::glassSlabDrops);
+					add(VediaBlocks.slabFor(variant), this::silkTouchSlabDrops);
 					continue;
 				}
 				dropSelf(VediaBlocks.stairsFor(variant));
@@ -240,7 +248,20 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 					.add(applyExplosionDecay(layer, item)));
 		}
 
-		private LootTable.Builder glassSlabDrops(Block slab) {
+		/** Uses the vanilla mushroom cap roll once per broken block, including double slabs. */
+		private LootTable.Builder mushroomDrops(Block block, Item mushroom) {
+			var pieces = LootItem.lootTableItem(block).when(hasSilkTouch());
+			if (block instanceof SlabBlock) {
+				pieces.apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)).when(isDoubleSlab(block)));
+			}
+			var mushrooms = LootItem.lootTableItem(mushroom)
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(-6, 2)))
+					.apply(LimitCount.limitCount(IntLimit.lowerBound(0)));
+			return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+					.add(pieces.otherwise(applyExplosionDecay(block, mushrooms))));
+		}
+
+		private LootTable.Builder silkTouchSlabDrops(Block slab) {
 			return LootTable.lootTable().withPool(LootPool.lootPool()
 					.when(hasSilkTouch())
 					.setRolls(ContextIntProviders.exactly(1))

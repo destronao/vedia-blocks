@@ -119,6 +119,7 @@ public record BlockVariant(
             uniform(Blocks.WARPED_WART_BLOCK, HOE),
             uniform(Blocks.RED_MUSHROOM_BLOCK, AXE),
             uniform(Blocks.BROWN_MUSHROOM_BLOCK, AXE),
+            uniform(Blocks.MUSHROOM_STEM, AXE),
             HAY_BLOCK,
             FARMLAND
     ));

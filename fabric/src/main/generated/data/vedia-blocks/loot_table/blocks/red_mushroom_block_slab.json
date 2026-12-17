@@ -4,24 +4,48 @@
     {
       "entries": [
         {
-          "type": "minecraft:item",
-          "modifier": [
+          "type": "minecraft:alternatives",
+          "children": [
             {
-              "type": "minecraft:set_count",
-              "condition": {
-                "type": "minecraft:match_block",
-                "blocks": "vedia-blocks:red_mushroom_block_slab",
-                "state": {
-                  "type": "double"
-                }
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "modifier": {
+                "type": "minecraft:set_count",
+                "condition": {
+                  "type": "minecraft:match_block",
+                  "blocks": "vedia-blocks:red_mushroom_block_slab",
+                  "state": {
+                    "type": "double"
+                  }
+                },
+                "count": 2
               },
-              "count": 2
+              "name": "vedia-blocks:red_mushroom_block_slab"
             },
             {
-              "type": "minecraft:explosion_decay"
+              "type": "minecraft:item",
+              "modifier": [
+                {
+                  "type": "minecraft:set_count",
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "max": 2,
+                    "min": -6
+                  }
+                },
+                {
+                  "type": "minecraft:limit_count",
+                  "limit": {
+                    "min": 0
+                  }
+                },
+                {
+                  "type": "minecraft:explosion_decay"
+                }
+              ],
+              "name": "minecraft:red_mushroom"
             }
-          ],
-          "name": "vedia-blocks:red_mushroom_block_slab"
+          ]
         }
       ],
       "rolls": 1
