@@ -41,6 +41,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -63,6 +64,31 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 	 * Generates crafting recipes and their unlock criteria.
 	 */
 	private static class BlockRecipes extends FabricRecipeProvider {
+		private static final Set<Block> STONECUTTING_MATERIALS = Set.of(
+				Blocks.DRIPSTONE_BLOCK,
+				Blocks.MAGMA_BLOCK,
+				Blocks.OBSIDIAN,
+				Blocks.CRYING_OBSIDIAN,
+				Blocks.NETHERRACK,
+				Blocks.BASALT,
+				Blocks.SMOOTH_BASALT,
+				Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS,
+				Blocks.END_STONE,
+				Blocks.QUARTZ_BRICKS,
+				Blocks.SMOOTH_STONE,
+				Blocks.CRACKED_STONE_BRICKS,
+				Blocks.DEEPSLATE,
+				Blocks.CRACKED_DEEPSLATE_BRICKS,
+				Blocks.CRACKED_DEEPSLATE_TILES,
+				Blocks.CUT_SANDSTONE,
+				Blocks.CUT_RED_SANDSTONE,
+				Blocks.COAL_BLOCK,
+				Blocks.RAW_IRON_BLOCK,
+				Blocks.RAW_COPPER_BLOCK,
+				Blocks.RAW_GOLD_BLOCK,
+				Blocks.TERRACOTTA
+		);
+
 		BlockRecipes(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 			super(output, registries);
 		}
@@ -96,9 +122,20 @@ public class VediaBlocksDataGenerator implements DataGeneratorEntrypoint {
 						if (variant == BlockVariant.FARMLAND) {
 							continue;
 						}
-						stairs(VediaBlocks.stairsFor(variant), variant.source());
+						Block source = variant.source();
+						Block stairs = VediaBlocks.stairsFor(variant);
+						boolean stonecutting = STONECUTTING_MATERIALS.contains(source)
+								|| Blocks.DYED_TERRACOTTA.asList().contains(source);
+						stairs(stairs, source);
+						if (stonecutting) {
+							stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, stairs, source);
+						}
 						if (variant.hasSlab()) {
-							slab(RecipeCategory.BUILDING_BLOCKS, VediaBlocks.slabFor(variant), variant.source());
+							Block slab = VediaBlocks.slabFor(variant);
+							slab(RecipeCategory.BUILDING_BLOCKS, slab, source);
+							if (stonecutting) {
+								stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, slab, source, 2);
+							}
 						}
 					}
 				}

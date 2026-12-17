@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:raw_copper_block",
+  "result": {
+    "id": "vedia-blocks:raw_copper_block_stairs"
+  }
+}

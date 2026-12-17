@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:cracked_deepslate_bricks",
+  "result": {
+    "id": "vedia-blocks:cracked_deepslate_bricks_stairs"
+  }
+}
